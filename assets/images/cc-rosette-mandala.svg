@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <rect width="100%" height="100%" fill="#071425" />
+  <g transform="translate(300,180)" fill="none" stroke="#ffd37a" stroke-opacity="0.9">
+    <!-- petals -->
+    <g stroke="#63f2c6" stroke-opacity="0.9" stroke-width="2">
+      <circle r="6" fill="#63f2c6" stroke="none" />
+      <g>
+        <g transform="rotate(0)"><path d="M0,-8 C30,-60 90,-60 120,-8 C90,20 30,20 0,-8 Z" fill="#4aa3ff" opacity="0.12"/></g>
+        <g transform="rotate(30)"><path d="M0,-8 C30,-60 90,-60 120,-8 C90,20 30,20 0,-8 Z" fill="#63f2c6" opacity="0.08"/></g>
+        <g transform="rotate(60)"><path d="M0,-8 C30,-60 90,-60 120,-8 C90,20 30,20 0,-8 Z" fill="#4aa3ff" opacity="0.12"/></g>
+        <g transform="rotate(90)"><path d="M0,-8 C30,-60 90,-60 120,-8 C90,20 30,20 0,-8 Z" fill="#63f2c6" opacity="0.08"/></g>
+        <g transform="rotate(120)"><path d="M0,-8 C30,-60 90,-60 120,-8 C90,20 30,20 0,-8 Z" fill="#4aa3ff" opacity="0.12"/></g>
+        <g transform="rotate(150)"><path d="M0,-8 C30,-60 90,-60 120,-8 C90,20 30,20 0,-8 Z" fill="#63f2c6" opacity="0.08"/></g>
+        <g transform="rotate(180)"><path d="M0,-8 C30,-60 90,-60 120,-8 C90,20 30,20 0,-8 Z" fill="#4aa3ff" opacity="0.12"/></g>
+      </g>
+    </g>
+    <circle r="34" stroke="#bfeeff" stroke-opacity="0.2"/>
+    <circle r="80" stroke="#bfeeff" stroke-opacity="0.08"/>
+  </g>
+</svg>

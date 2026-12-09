@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <rect width="100%" height="100%" fill="#071425" />
+  <g transform="translate(300,180)" fill="none" stroke-width="2">
+    <g stroke="#63f2c6" opacity="0.9">
+      <ellipse rx="120" ry="60" transform="translate(-60,0)" />
+    </g>
+    <g stroke="#4aa3ff" opacity="0.9">
+      <ellipse rx="120" ry="60" transform="translate(60,0)" />
+    </g>
+    <circle r="18" fill="#bfeeff" opacity="0.12" />
+  </g>
+</svg>

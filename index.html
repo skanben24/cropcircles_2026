@@ -1,0 +1,1809 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crop Codes — Décryptages géométriques & lectures symboliques</title>
+  <meta name="description" content="Un site de décryptage des crop circles : géométrie, mathématiques, symbolique universelle et pratiques de contemplation — sans dogme ni complotisme." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Space+Grotesk:wght@300;400;600&display=swap');
+    :root{
+      --bg:#060914;
+      --panel:#0b1426;
+      --panel2:#0a1222;
+      --text:#eef3ff;
+      --muted:#b1bfdc;
+      --line:rgba(255,255,255,.12);
+      --accent:#79baff;
+      --accent2:#6df1d6;
+      --warn:#ffd37a;
+      --ok:#63f2c6;
+      --bad:#ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+      --display: "Cinzel", "Georgia", serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: "Space Grotesk", "Trebuchet MS", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:
+        radial-gradient(1100px 700px at 12% -10%, rgba(121,186,255,.22), transparent 60%),
+        radial-gradient(900px 600px at 90% 0%, rgba(255,255,255,.10), transparent 60%),
+        radial-gradient(1000px 700px at 80% 120%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, #0b1220 55%, #060914 100%);
+      color:var(--text);
+      line-height:1.55;
+      position:relative;
+      overflow-x:hidden;
+    }
+    header, main, footer{position:relative; z-index:1}
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .skip{
+      position:absolute; left:-999px; top:10px;
+      background:var(--panel); border:1px solid var(--line);
+      padding:10px 12px; border-radius:12px;
+    }
+    .skip:focus{left:10px; z-index:9999}
+
+    /* Top nav */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(11,18,32,.85), rgba(11,18,32,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; text-decoration:none;
+      min-width: 220px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(99,242,198,.9), rgba(99,242,198,0) 55%),
+        radial-gradient(circle at 70% 70%, rgba(74,163,255,.9), rgba(74,163,255,0) 55%),
+        linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,0));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 0 0 1px rgba(0,0,0,.25) inset;
+    }
+    .brand-title{display:flex; flex-direction:column; line-height:1.05}
+    .brand-title strong{letter-spacing:.4px}
+    .brand-title span{font-size:.86rem; color:var(--muted)}
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    nav a{
+      text-decoration:none;
+      padding:8px 10px;
+      border:1px solid transparent;
+      border-radius:12px;
+      color:var(--muted);
+    }
+    nav a:hover{color:var(--text); border-color:rgba(255,255,255,.10); background:rgba(255,255,255,.04)}
+    nav a.active{color:var(--text); border-color:rgba(74,163,255,.35); background:rgba(74,163,255,.10)}
+    .nav-actions{
+      display:flex; gap:8px; align-items:center; justify-content:flex-end;
+      min-width: 240px;
+    }
+    .btn{
+      appearance:none; border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.20) inset;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      font-weight:600;
+    }
+    .btn:hover{background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.22)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      border-color: rgba(74,163,255,.35);
+      background: linear-gradient(180deg, rgba(74,163,255,.22), rgba(74,163,255,.10));
+    }
+    .btn.ghost{background:transparent}
+    .pill{
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:999px;
+      padding:8px 10px;
+      display:flex; align-items:center; gap:8px;
+      background: rgba(255,255,255,.05);
+    }
+    .pill input{
+      width: 200px;
+      background: transparent;
+      border:0;
+      outline:none;
+      color:var(--text);
+      font-size:.95rem;
+    }
+    .pill input::placeholder{color:rgba(233,238,251,.45)}
+    .kbd{
+      font-family:var(--mono);
+      font-size:.75rem;
+      color:rgba(233,238,251,.75);
+      border:1px solid rgba(255,255,255,.14);
+      border-bottom-color: rgba(255,255,255,.22);
+      padding:2px 6px;
+      border-radius:8px;
+      background: rgba(0,0,0,.25);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 34px 0 18px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-card{
+      padding: 22px;
+      position:relative;
+      min-height: 310px;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 220px at 20% 10%, rgba(99,242,198,.12), transparent 60%),
+        radial-gradient(700px 260px at 80% 0%, rgba(74,163,255,.16), transparent 65%);
+      pointer-events:none;
+    }
+    .hero-card > *{position:relative}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: rgba(233,238,251,.85);
+      font-size:.88rem;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(99,242,198,.10);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+    .lead{color:rgba(233,238,251,.86); max-width: 68ch}
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .mini{
+      padding:14px 16px;
+    }
+    .mini h3{margin:0 0 6px; font-size:1rem}
+    .mini p{margin:0; color:var(--muted); font-size:.95rem}
+    .mini-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      padding: 14px;
+    }
+    .badge{
+      display:inline-block;
+      font-family:var(--mono);
+      font-size:.78rem;
+      color: rgba(233,238,251,.85);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      padding:4px 8px;
+      border-radius: 999px;
+    }
+    h1, h2, h3{font-family:var(--display)}
+    .hero-visual{
+      position:relative;
+      padding:4px;
+    }
+    .photo-grid{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      grid-template-rows: repeat(2, 120px);
+      gap:10px;
+      padding:12px;
+    }
+    .photo-grid .photo{
+      position:relative;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 20px 50px rgba(0,0,0,.45), 0 0 28px rgba(255,255,255,.08);
+      z-index:1;
+    }
+    .photo-grid .photo.main{grid-row: 1 / span 2}
+    .photo-grid img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.05) contrast(1.05);
+    }
+    .photo-grid .photo::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(420px 220px at 30% 10%, rgba(255,255,255,.25), transparent 60%),
+        linear-gradient(140deg, rgba(255,255,255,.12), rgba(255,255,255,0) 60%);
+      mix-blend-mode:screen;
+      pointer-events:none;
+    }
+    .photo-grid figcaption{
+      position:absolute;
+      left:10px;
+      bottom:10px;
+      font-size:.72rem;
+      color:var(--text);
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(6px);
+    }
+    .photo-grid .orb{
+      position:absolute;
+      width:160px;
+      height:160px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,0) 65%);
+      filter: blur(8px);
+      opacity:.85;
+      pointer-events:none;
+      z-index:0;
+    }
+    .photo-grid .orb.one{top:-30px; right:10%}
+    .photo-grid .orb.two{bottom:-50px; left:8%}
+    .photo-grid .orb.three{top:40%; right:-40px; width:110px; height:110px; opacity:.7}
+    .photo-note{
+      margin:0 14px 6px;
+      color:var(--muted);
+      font-size:.85rem;
+    }
+    .hero-visual .mini-grid{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:12px;
+      margin-top:6px;
+    }
+
+    /* Sections */
+    section{padding: 18px 0}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px;
+      margin-bottom: 12px;
+    }
+    h2{margin:0; font-size: 1.35rem}
+    .sub{margin:0; color:var(--muted); max-width: 72ch}
+    .grid-2{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .grid-3{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .pad{padding:16px}
+    .list{
+      margin:10px 0 0; padding:0;
+      list-style:none;
+      display:grid; gap:10px;
+    }
+    .li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius: 16px;
+    }
+    .li .ico{
+      width:34px; height:34px; border-radius: 14px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      flex: 0 0 auto;
+    }
+    .li b{display:block}
+    .li p{margin:2px 0 0; color:var(--muted); font-size:.95rem}
+    .muted{color:var(--muted)}
+    .small{font-size:.93rem}
+
+    /* Library / cards */
+    .filters{
+      display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    }
+    .chip{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: rgba(233,238,251,.88);
+      padding:7px 10px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size:.92rem;
+    }
+    .chip[aria-pressed="true"]{
+      border-color: rgba(74,163,255,.38);
+      background: rgba(74,163,255,.12);
+      color: var(--text);
+    }
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .cc .thumb-wrap{ overflow:hidden; border-radius:12px; margin-bottom:10px; }
+    .cc .thumb{ width:100%; height:160px; object-fit:cover; display:block; border-radius:10px; border:1px solid rgba(255,255,255,.06); filter:saturate(1.05) contrast(1.05); }
+    /* Cosmic background & white lights */
+    body::before{
+      content:"";
+      position:fixed; inset:-8% -8%; pointer-events:none; z-index:0;
+      background:
+        radial-gradient(420px 420px at 12% 22%, rgba(255,255,255,.16), transparent 60%),
+        radial-gradient(520px 520px at 80% 0%, rgba(255,255,255,.12), transparent 62%),
+        radial-gradient(620px 620px at 70% 85%, rgba(255,255,255,.10), transparent 65%);
+      filter: blur(10px);
+      opacity:.9;
+    }
+    body::after{
+      content:"";
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+        radial-gradient(1.5px 1.5px at 30% 40%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
+        radial-gradient(1px 1px at 70% 10%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%),
+        radial-gradient(1.2px 1.2px at 50% 80%, rgba(255,255,255,.6), rgba(255,255,255,0) 60%),
+        radial-gradient(1.2px 1.2px at 85% 35%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+        radial-gradient(1px 1px at 20% 75%, rgba(255,255,255,.65), rgba(255,255,255,0) 60%);
+      opacity:0.9; mix-blend-mode:screen;
+      animation: twinkle 8s ease-in-out infinite;
+      transform: translateZ(0);
+    }
+    @keyframes twinkle{
+      0%, 100%{opacity:0.8}
+      50%{opacity:1}
+    }
+
+    .glow{
+      box-shadow: 0 6px 40px rgba(255,255,255,.06), 0 0 30px rgba(255,255,255,.06) inset;
+    }
+    @keyframes floatIn{
+      from{opacity:0; transform: translateY(12px)}
+      to{opacity:1; transform: translateY(0)}
+    }
+    .hero-card, .hero-visual{animation: floatIn .8s ease both}
+    .cc{animation: floatIn .6s ease both}
+
+    .hero-card{ position:relative; overflow:visible }
+    .hero-card::after{
+      content:""; position:absolute; right:-60px; top:-40px; width:320px; height:320px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), rgba(255,255,255,0) 50%);
+      filter: blur(18px); opacity:.85; pointer-events:none;
+    }
+
+    /* modal large image */
+    .modal-photo{ width:100%; text-align:center; margin-bottom:12px }
+    .modal-photo img{ max-width:100%; height:auto; border-radius:12px; box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 40px rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); }
+    /* map in modal */
+    #mMap{ width:100%; height:220px; border-radius:12px; margin-top:10px; border:1px solid rgba(255,255,255,.06); }
+    .cc{
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 8px 18px rgba(0,0,0,.25);
+      cursor:pointer;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+      min-height: 170px;
+    }
+    .cc:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.18);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+    }
+    .cc .top{
+      display:flex; justify-content:space-between; gap:8px; align-items:flex-start;
+    }
+    .cc h3{margin:0; font-size:1.02rem; line-height:1.25}
+    .cc .meta{margin-top:6px; color:var(--muted); font-size:.9rem}
+    .tagrow{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
+    .tag{
+      font-size:.78rem;
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      color: rgba(233,238,251,.82);
+      background: rgba(0,0,0,.18);
+    }
+
+    /* Modal */
+    dialog{
+      width:min(920px, calc(100% - 20px));
+      border:none;
+      padding:0;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      color: var(--text);
+      box-shadow: 0 30px 70px rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    dialog::backdrop{
+      background: rgba(0,0,0,.60);
+      backdrop-filter: blur(6px);
+    }
+    .modal-head{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      padding:16px 16px 10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .modal-head h3{margin:0}
+    .modal-body{padding: 14px 16px 16px}
+    .modal-grid{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    .panel{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .panel h4{margin:0 0 6px; font-size:1rem}
+    .panel p{margin:0; color:var(--muted)}
+    .close{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      border-radius: 14px;
+      width:40px; height:40px;
+      cursor:pointer;
+    }
+    .close:hover{background: rgba(255,255,255,.08)}
+    .hr{height:1px; background: rgba(255,255,255,.10); margin: 10px 0}
+
+    /* Footer */
+    footer{
+      padding: 26px 0 40px;
+      border-top:1px solid var(--line);
+      margin-top: 18px;
+      color: var(--muted);
+    }
+    .footer-grid{
+      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .fine{
+      font-size:.9rem;
+      max-width: 85ch;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr}
+      .photo-grid{grid-template-columns: 1fr; grid-template-rows: auto}
+      .photo-grid .photo.main{grid-row:auto; min-height:220px}
+      .nav{flex-wrap:wrap}
+      .nav-actions{min-width: 100%}
+      .pill{width:100%}
+      .pill input{width:100%}
+      .grid-3{grid-template-columns: 1fr}
+      .grid-2{grid-template-columns: 1fr}
+      .cards{grid-template-columns: 1fr 1fr}
+      .modal-grid{grid-template-columns: 1fr}
+    }
+    @media (max-width: 560px){
+      .photo-grid .photo{min-height:140px}
+      nav ul{justify-content:flex-start}
+      .cards{grid-template-columns: 1fr}
+      .brand{min-width:auto}
+      .nav-actions{flex-direction:column; align-items:stretch}
+      .btn{width:100%}
+    }
+    @media (prefers-reduced-motion: reduce){
+      body::after{animation:none}
+      .hero-card, .hero-visual, .cc{animation:none}
+    }
+  </style>
+  <!-- Leaflet style for interactive map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+</head>
+
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#accueil" aria-label="Aller à l'accueil">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Crop Codes</strong>
+            <span>Géométrie • Symbolique • Contemplation</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigation principale">
+          <ul id="navLinks">
+            <li><a href="#accueil" class="active">Accueil</a></li>
+            <li><a href="#methode">Méthode</a></li>
+            <li><a href="#bibliotheque">Bibliothèque</a></li>
+            <li><a href="#apprendre">Apprendre</a></li>
+            <li><a href="#a-propos">À propos</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="pill" title="Recherche (Ctrl /)">
+            <span aria-hidden="true">🔎</span>
+            <input id="search" type="search" placeholder="Rechercher un motif, une notion…" autocomplete="off" />
+            <span class="kbd">Ctrl</span><span class="kbd">/</span>
+          </div>
+          <button class="btn primary" id="btnNewsletter">Recevoir les analyses</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="accueil" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="card hero-card">
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Lecture objective, symbolique et non-dogmatique</div>
+            <h1>Décrypter les crop circles comme un langage de formes : <br/>géométrie, constantes, symboles, “vibration”.</h1>
+            <p class="lead">
+              Ici, on ne te demande pas de “croire”. On observe des figures réelles, on décrit leur structure, puis on propose des lectures
+              <b>argumentées</b> (géométriques, mathématiques, symboliques) et des pratiques de contemplation — sans complotisme ni certitudes imposées.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#bibliotheque">Explorer les décryptages</a>
+              <a class="btn ghost" href="#methode">Voir la méthode</a>
+              <button class="btn" id="btnRandom">Décodage au hasard</button>
+            </div>
+            <div class="hr"></div>
+            <p class="muted small">
+              Position éditoriale : <b>origines multiples possibles</b> (humaine, naturelle, inconnue). On analyse d’abord la forme, ensuite le sens.
+            </p>
+          </div>
+
+          <div class="card hero-visual glow">
+            <div class="photo-grid">
+              <span class="orb one" aria-hidden="true"></span>
+              <span class="orb two" aria-hidden="true"></span>
+              <span class="orb three" aria-hidden="true"></span>
+              <figure class="photo main">
+                <img src="assets/photos/cc-spirale-phi.jpg" alt="Crop circle spiral" loading="lazy" onerror="this.onerror=null;this.src='assets/images/cc-spirale-phi.svg';" />
+                <figcaption>Spiral - Wiltshire</figcaption>
+              </figure>
+              <figure class="photo">
+                <img src="assets/photos/cc-rosette-mandala.jpg" alt="Crop circle rosette" loading="lazy" onerror="this.onerror=null;this.src='assets/images/cc-rosette-mandala.svg';" />
+              </figure>
+              <figure class="photo">
+                <img src="assets/photos/cc-fractal-living.jpg" alt="Crop circle fractal" loading="lazy" onerror="this.onerror=null;this.src='assets/images/cc-fractal-living.svg';" />
+              </figure>
+            </div>
+            <p class="photo-note">Photos demo - remplace avec tes images (assets/photos).</p>
+            <div class="mini-grid">
+              <div class="mini">
+                <span class="badge">CADRE</span>
+                <h3>4 axes d’analyse</h3>
+                <p>Géométrie • Mathématiques • Symbolique • Contemplation.</p>
+              </div>
+              <div class="mini">
+                <span class="badge">OUTIL</span>
+                <h3>Lectures “codées”</h3>
+                <p>Symétries, proportions, familles de motifs, analogies (mandala, nature).</p>
+              </div>
+              <div class="mini">
+                <span class="badge">PRATIQUE</span>
+                <h3>Approche vibratoire</h3>
+                <p>Rituels simples : regard, respiration, intention, journal de perception.</p>
+              </div>
+              <div class="mini">
+                <span class="badge">ÉTHIQUE</span>
+                <h3>Pas de dogme</h3>
+                <p>On propose des hypothèses, tu gardes ton discernement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODE -->
+    <section id="methode">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Méthode de décryptage</h2>
+            <p class="sub">Une grille simple pour analyser un motif sans projection excessive : d’abord la structure, ensuite les hypothèses de sens.</p>
+          </div>
+          <button class="btn" id="btnOpenManifest">Lire le manifeste</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card pad">
+            <h3 style="margin:0 0 8px;">Étape 1 — Description “froide”</h3>
+            <ul class="list">
+              <li class="li">
+                <div class="ico" aria-hidden="true">①</div>
+                <div>
+                  <b>Forme & familles</b>
+                  <p>Cercle / rosette / spirale / fractale / “glyphes” / partitions radiales.</p>
+                </div>
+              </li>
+              <li class="li">
+                <div class="ico" aria-hidden="true">②</div>
+                <div>
+                  <b>Mesures</b>
+                  <p>Nombre d’anneaux, répétitions, symétries, ratio entre zones, “pas” (segments).</p>
+                </div>
+              </li>
+              <li class="li">
+                <div class="ico" aria-hidden="true">③</div>
+                <div>
+                  <b>Topologie</b>
+                  <p>Transitions, niveaux, “portes”, ruptures, centre/absence de centre.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <h3 style="margin:0 0 8px;">Étape 2 — Lecture “chaude” (hypothèses)</h3>
+            <ul class="list">
+              <li class="li">
+                <div class="ico" aria-hidden="true">✦</div>
+                <div>
+                  <b>Symbolique universelle</b>
+                  <p>Mandalas, cycles, intégration, polarités, passage d’échelle (du local au global).</p>
+                </div>
+              </li>
+              <li class="li">
+                <div class="ico" aria-hidden="true">π</div>
+                <div>
+                  <b>Constantes & croissance</b>
+                  <p>Fibonacci, φ, π, fractales : langage d’harmonie et d’organisation du vivant.</p>
+                </div>
+              </li>
+              <li class="li">
+                <div class="ico" aria-hidden="true">☉</div>
+                <div>
+                  <b>Contemplation / “vibratoire”</b>
+                  <p>Pratiques d’attention : perception, intention, respiration, silence, notes personnelles.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="muted small" style="margin:10px 0 0;">
+              Important : une lecture est <b>une proposition</b>. On évite les certitudes, on documente les raisons.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIBLIOTHEQUE -->
+    <section id="bibliotheque">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Bibliothèque de décryptages</h2>
+            <p class="sub">Exemples de fiches (tu pourras les remplacer par tes vrais crop circles). Clique sur une carte pour ouvrir l’analyse.</p>
+          </div>
+          <div class="filters" aria-label="Filtres">
+            <button class="chip" data-filter="all" aria-pressed="true">Tous</button>
+            <button class="chip" data-filter="geometrie" aria-pressed="false">Géométrie</button>
+            <button class="chip" data-filter="math" aria-pressed="false">Math</button>
+            <button class="chip" data-filter="symbolique" aria-pressed="false">Symbolique</button>
+            <button class="chip" data-filter="contemplation" aria-pressed="false">Contemplation</button>
+          </div>
+        </div>
+
+          <div class="card pad" style="margin-bottom:12px;">
+            <h3 style="margin:0 0 8px;">Ajouter une fiche / importer</h3>
+            <form id="addForm" style="display:grid; gap:8px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input name="title" placeholder="Titre" style="flex:1; padding:8px; border-radius:10px;" required />
+                <input name="place" placeholder="Lieu (ex: Wiltshire, UK)" style="flex:1; padding:8px; border-radius:10px;" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <input name="date" type="date" style="padding:8px; border-radius:10px;" />
+                <input name="year" type="number" placeholder="Année" style="width:120px; padding:8px; border-radius:10px;" />
+                <input name="tags" placeholder="tags (séparés par ,)" style="flex:1; padding:8px; border-radius:10px;" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <input name="lat" placeholder="Lat" style="width:140px; padding:8px; border-radius:10px;" />
+                <input name="lng" placeholder="Lng" style="width:140px; padding:8px; border-radius:10px;" />
+                <input type="file" name="image" accept="image/*" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn primary" type="submit">Ajouter</button>
+                <button class="btn" type="button" id="exportBtn">Exporter JSON</button>
+                <label class="btn" style="display:inline-flex; align-items:center; gap:8px; padding:8px 12px; cursor:pointer;">
+                  Importer
+                  <input id="importFile" type="file" accept="application/json" style="display:none" />
+                </label>
+              </div>
+              <p class="muted small" id="addStatus" aria-live="polite" style="margin:0"></p>
+            </form>
+          </div>
+
+        <div class="card pad" style="margin-bottom:12px;">
+          <div class="grid-2" style="gap:10px; align-items:center;">
+            <div>
+              <b>Conseil éditorial</b>
+              <p class="muted small" style="margin:6px 0 0;">
+                Pour rester “objectif”, chaque fiche suit le même format : <b>Observations</b> → <b>Hypothèses</b> → <b>Exercice</b>.
+              </p>
+            </div>
+            <div class="muted small" style="text-align:right;">
+              Astuce : utilise la recherche en haut (Ctrl /) + les filtres.
+            </div>
+          </div>
+        </div>
+
+        <div id="cards" class="cards" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- APPRENDRE -->
+    <section id="apprendre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Apprendre à décoder</h2>
+            <p class="sub">Une progression en 3 niveaux pour former les visiteurs (et créer un vrai “chemin” sur ton site).</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card pad">
+            <span class="badge">NIVEAU 1</span>
+            <h3 style="margin:8px 0 6px;">Observer</h3>
+            <p class="muted small" style="margin:0 0 10px;">Développer une lecture structurelle.</p>
+            <ul class="list">
+              <li class="li"><div class="ico" aria-hidden="true">◯</div><div><b>Centres & anneaux</b><p>Compter, comparer, classer.</p></div></li>
+              <li class="li"><div class="ico" aria-hidden="true">⟂</div><div><b>Axes & symétries</b><p>Repérer les répétitions et ruptures.</p></div></li>
+              <li class="li"><div class="ico" aria-hidden="true">∿</div><div><b>Spirales</b><p>Sens de rotation, “pas”, expansion/ contraction.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <span class="badge">NIVEAU 2</span>
+            <h3 style="margin:8px 0 6px;">Relier</h3>
+            <p class="muted small" style="margin:0 0 10px;">Mettre en relation avec des langages connus.</p>
+            <ul class="list">
+              <li class="li"><div class="ico" aria-hidden="true">φ</div><div><b>Proportions</b><p>Rapports, séries, “harmonie”.</p></div></li>
+              <li class="li"><div class="ico" aria-hidden="true">✦</div><div><b>Mandalas</b><p>Centre, intégration, cycle.</p></div></li>
+              <li class="li"><div class="ico" aria-hidden="true">⌁</div><div><b>Nature</b><p>Coquillages, fleurs, galaxies.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <span class="badge">NIVEAU 3</span>
+            <h3 style="margin:8px 0 6px;">Intégrer</h3>
+            <p class="muted small" style="margin:0 0 10px;">Faire l’expérience intérieure, sans dogme.</p>
+            <ul class="list">
+              <li class="li"><div class="ico" aria-hidden="true">☉</div><div><b>Contemplation</b><p>Regard lent, respiration, silence.</p></div></li>
+              <li class="li"><div class="ico" aria-hidden="true">✎</div><div><b>Journal</b><p>Noter perceptions, symboles, synchronicités.</p></div></li>
+              <li class="li"><div class="ico" aria-hidden="true">⚑</div><div><b>Discernement</b><p>Hypothèses ≠ vérité. Toujours justifier.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A PROPOS -->
+    <section id="a-propos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>À propos</h2>
+            <p class="sub">Clarifier ton intention + rassurer les visiteurs (et éviter l’étiquette “complot”).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card pad">
+            <h3 style="margin:0 0 8px;">Mission</h3>
+            <p class="muted">
+              Offrir un espace de décryptage qui valorise la <b>forme</b> (géométrie, structure, harmonie), propose des lectures
+              <b>symboliques</b> argumentées, et invite à une pratique de contemplation — sans imposer une cause unique ni une croyance.
+            </p>
+            <div class="hr"></div>
+            <h3 style="margin:0 0 8px;">Ce que le site n’est pas</h3>
+            <ul class="list">
+              <li class="li"><div class="ico" aria-hidden="true">✕</div><div><b>Pas un site de “révélations”</b><p>Pas d’accusations, pas de narratifs politiques.</p></div></li>
+              <li class="li"><div class="ico" aria-hidden="true">✕</div><div><b>Pas de certitudes imposées</b><p>On sépare observations / hypothèses / ressentis.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <h3 style="margin:0 0 8px;">Contact & contributions</h3>
+            <p class="muted small" style="margin:0 0 10px;">
+              Tu peux remplacer ce bloc par un vrai formulaire (ou intégrer Mailchimp / Brevo plus tard).
+            </p>
+
+            <form id="contactForm">
+              <div style="display:grid; gap:10px;">
+                <label>
+                  <span class="muted small">Nom / pseudo</span><br/>
+                  <input required name="name" style="width:100%; margin-top:6px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18); color:var(--text); outline:none;"
+                    placeholder="Ex : Skander" />
+                </label>
+                <label>
+                  <span class="muted small">Email</span><br/>
+                  <input required type="email" name="email" style="width:100%; margin-top:6px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18); color:var(--text); outline:none;"
+                    placeholder="exemple@mail.com" />
+                </label>
+                <label>
+                  <span class="muted small">Message</span><br/>
+                  <textarea required name="message" rows="5" style="width:100%; margin-top:6px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18); color:var(--text); outline:none; resize:vertical;"
+                    placeholder="Ton idée, une suggestion de motif à analyser, etc."></textarea>
+                </label>
+
+                <button class="btn primary" type="submit">Envoyer</button>
+                <p class="muted small" style="margin:0" id="contactStatus" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="logo" aria-hidden="true" style="width:34px;height:34px;border-radius:14px;"></div>
+              <div>
+                <b>Crop Codes</b><br/>
+                <span class="muted small">Décryptages géométriques & lectures symboliques</span>
+              </div>
+            </div>
+          </div>
+          <div class="fine">
+            <b>Note importante</b> : ce site propose des analyses et exercices de contemplation. Il ne constitue pas une preuve d’une origine unique des crop circles.
+            Les hypothèses sont présentées comme telles. © <span id="year"></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL: fiche crop circle -->
+  <dialog id="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="mTitle">Titre</h3>
+        <div id="mMeta" class="muted small" style="margin-top:4px;"></div>
+      </div>
+      <button class="close" id="mClose" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-photo" id="mPhotoWrap" style="display:none">
+        <img id="mImage" src="" alt="" />
+      </div>
+      <div class="modal-grid">
+        <div class="panel">
+          <h4>Observations (structure)</h4>
+          <p id="mObs"></p>
+        </div>
+        <div class="panel">
+          <h4>Hypothèses (sens)</h4>
+          <p id="mHyp"></p>
+        </div>
+        <div class="panel">
+          <h4>Lecture “codée”</h4>
+          <p id="mCode"></p>
+        </div>
+        <div class="panel">
+          <h4>Exercice de contemplation</h4>
+          <p id="mEx"></p>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+      <div class="panel">
+        <h4>Tags</h4>
+        <div id="mTags" class="tagrow" style="margin-top:8px;"></div>
+      </div>
+      <div class="panel" style="margin-top:10px;">
+        <h4>Localisation</h4>
+        <div id="mMap"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: manifeste -->
+  <dialog id="manifest">
+    <div class="modal-head">
+      <div>
+        <h3>Manifeste éditorial</h3>
+        <div class="muted small" style="margin-top:4px;">Une ligne claire : observation d’abord, hypothèses ensuite.</div>
+      </div>
+      <button class="close" id="manClose" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="panel">
+        <h4>Ce que nous faisons</h4>
+        <p class="muted">
+          Nous partons de formes géométriques observables. Nous décrivons leurs structures (axes, ratios, symétries, transitions).
+          Puis nous proposons des lectures possibles : mathématiques (constantes), symboliques (archétypes) et contemplatives (pratiques d’attention).
+        </p>
+      </div>
+      <div class="panel" style="margin-top:10px;">
+        <h4>Ce que nous évitons</h4>
+        <p class="muted">
+          Les certitudes non démontrées, les narratifs politiques, les accusations globales. Ici, une hypothèse doit être justifiée par la forme,
+          ou présentée comme un ressenti personnel.
+        </p>
+      </div>
+      <div class="panel" style="margin-top:10px;">
+        <h4>Invitation</h4>
+        <p class="muted">
+          Considère ces motifs comme un “langage de structure”. Même si l’origine est humaine, naturelle ou inconnue, la forme peut agir comme un miroir :
+          elle invite à l’attention, à l’harmonie, au passage d’échelle.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: newsletter -->
+  <dialog id="newsletter">
+    <div class="modal-head">
+      <div>
+        <h3>Recevoir les analyses</h3>
+        <div class="muted small" style="margin-top:4px;">Version démo : envoi local (pas d’email réel).</div>
+      </div>
+      <button class="close" id="nlClose" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="nlForm">
+        <div class="panel">
+          <label class="muted small">Email</label><br/>
+          <input required type="email" name="email" style="width:100%; margin-top:6px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18); color:var(--text); outline:none;"
+            placeholder="exemple@mail.com" />
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn primary" type="submit">S’inscrire</button>
+            <button class="btn" type="button" id="nlLater">Plus tard</button>
+          </div>
+          <p class="muted small" style="margin:10px 0 0" id="nlStatus" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    // ----------------------------
+    // Données démo (à remplacer par tes vrais crop circles)
+    // Chaque fiche contient maintenant : `image` (chemin de la vignette) et `date` (date d'apparition)
+    // ----------------------------
+    const CIRCLES = [
+      {
+        id: "cc-spirale-phi",
+        title: "Spirale & proportion (type Fibonacci / φ)",
+        place: "Wiltshire, UK",
+        date: "2016-07-05",
+        year: 2016,
+        image: "assets/images/cc-spirale-phi.svg",
+        photo: "assets/photos/cc-spirale-phi.jpg",
+        tags: ["math", "geometrie", "symbolique"],
+        observation: "Spirale radiale en segments réguliers, progression d’anneaux, continuité centre→extérieur, répétitions mesurables.",
+        hypothesis: "Hypothèse d’harmonie de croissance : passage du chaos à l’ordre, invitation à reconnaître des lois du vivant.",
+        code: "Lecture codée : progression (n→n+1), passage d’échelle, “croissance consciente” (structure avant message).",
+        exercise: "Regarde la spirale 2 minutes. Inspire sur l’expansion, expire sur la contraction. Note 3 mots-clés + 1 action concrète d’alignement."
+      },
+      {
+        id: "cc-rosette-mandala",
+        title: "Rosette mandala (symétrie radiale)",
+        place: "Hampshire, UK",
+        date: "2012-08-14",
+        year: 2012,
+        image: "assets/images/cc-rosette-mandala.svg",
+        photo: "assets/photos/cc-rosette-mandala.jpg",
+        tags: ["geometrie", "symbolique", "contemplation"],
+        observation: "Symétrie radiale forte, centre marqué, pétales répétitifs, alternance plein/vide, transitions nettes.",
+        hypothesis: "Lecture mandala : intégration, recentrage, cycle. Polarités réconciliées (plein/vide) → cohérence intérieure.",
+        code: "Code : centre (intention) + répétitions (discipline) + alternance (équilibre).",
+        exercise: "Choisis un “centre” (intention). Observe chaque pétale comme une facette de ta journée. Écris 5 facettes à harmoniser."
+      },
+      {
+        id: "cc-partition-anneaux",
+        title: "Partitions d’anneaux (niveaux & seuils)",
+        place: "Dorset, UK",
+        date: "2018-06-21",
+        year: 2018,
+        image: "assets/images/cc-partition-anneaux.svg",
+        photo: "assets/photos/cc-partition-anneaux.jpg",
+        tags: ["geometrie", "symbolique"],
+        observation: "Anneaux concentriques en niveaux, ruptures type ‘portes’, segments réguliers, hiérarchie visuelle.",
+        hypothesis: "Message possible : franchir des seuils (étapes), organiser l’énergie en couches, passer du mental au global.",
+        code: "Code : niveaux (apprentissage), seuils (choix), répétition (maîtrise).",
+        exercise: "Dessine 3 anneaux : Moi / Relations / Projet. Écris 1 ajustement par anneau. Choisis ensuite une ‘porte’ (action)."
+      },
+      {
+        id: "cc-fractal-living",
+        title: "Motif fractal (autosimilarité)",
+        place: "Gloucestershire, UK",
+        date: "2020-07-11",
+        year: 2020,
+        image: "assets/images/cc-fractal-living.svg",
+        photo: "assets/photos/cc-fractal-living.jpg",
+        tags: ["math", "geometrie"],
+        observation: "Répétition d’un motif à différentes échelles, similarités locales/globales, structure ‘vivante’.",
+        hypothesis: "Lecture cosmologique : le micro reflète le macro. Ce qui est vrai dans une partie l’est dans l’ensemble.",
+        code: "Code : autosimilarité = cohérence. Un petit changement au centre se répercute au global.",
+        exercise: "Choisis un micro-changement (5 min/jour). Observe 7 jours son impact sur ton ‘macro’ (humeur, décisions, clarté)."
+      },
+      {
+        id: "cc-glyphe-sequence",
+        title: "Glyphe / séquence (structure d'information)",
+        place: "Oxfordshire, UK",
+        date: "2010-07-03",
+        year: 2010,
+        image: "assets/images/cc-glyphe-sequence.svg",
+        photo: "assets/photos/cc-glyphe-sequence.jpg",
+        tags: ["math", "symbolique"],
+        observation: "Segments alignés, motifs répétitifs, sensation de ‘séquence’. Lecture possible en unités (comme un diagramme).",
+        hypothesis: "Hypothèse : message non verbal. Priorité à la structure (format), puis au contenu (interprétation).",
+        code: "Code : unités → regroupements → pattern. Chercher les ‘paquets’ et les ruptures plutôt que des ‘phrases’.",
+        exercise: "Découpe visuellement en 5 blocs. Donne un verbe à chaque bloc (ex : ouvrir, aligner, relier…). Puis écris une phrase de synthèse."
+      },
+      {
+        id: "cc-dualite",
+        title: "Dualité & fusion (polarités)",
+        place: "Somerset, UK",
+        date: "2014-09-02",
+        year: 2014,
+        image: "assets/images/cc-dualite.svg",
+        photo: "assets/photos/cc-dualite.jpg",
+        tags: ["symbolique", "contemplation"],
+        observation: "Deux zones symétriques mais non identiques, rencontre au centre, tension puis fusion.",
+        hypothesis: "Polarités : rationnel/intuition, contrôle/laisser-faire, individu/groupe. Invitation à la synthèse.",
+        code: "Code : reconnaître les deux pôles, créer un pont, stabiliser au centre.",
+        exercise: "Écris 2 polarités qui te traversent. Note une action-pont (petite, concrète) qui les réconcilie."
+      },
+      {
+        id: "cc-it20100601-a",
+        title: "Priocca | Piemonte",
+        place: "Italy",
+        date: "2010 June 01",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/01/IT20100601_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100602-a",
+        title: "Liddington Castle | Wiltshire",
+        place: "England",
+        date: "2010 June 02",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/02/UK20100602_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100602-a",
+        title: "Fontepeschiara | Marche",
+        place: "Italy",
+        date: "2010 June 02",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/02/IT20100602_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100603-a",
+        title: "Codford St Peter | Wiltshire",
+        place: "England",
+        date: "2010 June 03",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/03/UK20100603_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100603-a",
+        title: "Santa Maria d'Adige | Veneto",
+        place: "Italy",
+        date: "2010 June 03",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/03/IT20100603_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100605-a",
+        title: "Montagnana | Veneto",
+        place: "Italy",
+        date: "2010 June 05",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/05/IT20100605_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-us20100606-a",
+        title: "Little Indian Creek | Ohio",
+        place: "Unites States",
+        date: "2010 June 06",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/06/US20100606_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100607-a",
+        title: "Stony Littleton | Somerset",
+        place: "England",
+        date: "2010 June 07",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/07/UK20100607_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-be20100608-a",
+        title: "Wamont | Vlaams Gewest",
+        place: "Belgium",
+        date: "2010 June 08",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/08/BE20100608_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100609-a",
+        title: "Fano | Marche",
+        place: "Italy",
+        date: "2010 June 09",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/09/IT20100609_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100610-a",
+        title: "Varano | Marche",
+        place: "Italy",
+        date: "2010 June 10",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/10/IT20100610_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100611-a",
+        title: "San Andrea | Emilia-Romagna",
+        place: "Italy",
+        date: "2010 June 11",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/11/IT20100611_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100612-a",
+        title: "Walbury Hill | Berkshire",
+        place: "England",
+        date: "2010 June 12",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/12/UK20100612_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-de20100612-a",
+        title: "Meensen | NIedersachsen",
+        place: "Germany",
+        date: "2010 June 12",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/12/DE20100612_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100613-a",
+        title: "Poirino | Piemonte",
+        place: "Italy",
+        date: "2010 June 13",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/13/IT20100613_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100614-a",
+        title: "Collesalvetti | Toscana",
+        place: "Italy",
+        date: "2010 June 14",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/14/IT20100614_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-be20100615-a",
+        title: "Lamine | Wallonie",
+        place: "Belgium",
+        date: "2010 June 15",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/15/BE20100615_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100616-a",
+        title: "Chirton Bottom | Wiltshire",
+        place: "England",
+        date: "2010 June 16",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/16/UK20100616_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-ru20100616-a",
+        title: "Krasnodar | Krasnodar",
+        place: "Russia",
+        date: "2010 June 16",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/16/RU20100616_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100620-a",
+        title: "Umbertide | Umbria",
+        place: "Italy",
+        date: "2010 June 20",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/20/IT20100620_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100621-a",
+        title: "Oare | Wiltshire",
+        place: "England",
+        date: "2010 June 21",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/21/UK20100621_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100622-a",
+        title: "Hawton | Nottinghamshire",
+        place: "England",
+        date: "2010 June 22",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/22/UK20100622_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100623-a",
+        title: "Savernake Forest | Wiltshire",
+        place: "England",
+        date: "2010 June 23",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/23/UK20100623_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100624-a",
+        title: "Campi Bisenzio | Toscana",
+        place: "Italy",
+        date: "2010 June 24",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/24/IT20100624_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100625-a",
+        title: "Mere | Wiltshire",
+        place: "England",
+        date: "2010 June 25",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/25/UK20100625_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-uk20100625-b",
+        title: "Ufton | Warwickshire",
+        place: "England",
+        date: "2010 June 25",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/25/UK20100625_B_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-us20100625-a",
+        title: "Greenfield | Ohio",
+        place: "United States",
+        date: "2010 June 25",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/25/US20100625_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-nl20100626-a",
+        title: "Etten-Leur | Noord-Brabant",
+        place: "The Netherlands",
+        date: "2010 June 26",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/26/NL20100626_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100626-a",
+        title: "Vistarino | Lombardia",
+        place: "Italy",
+        date: "2010 June 26",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/26/IT20100626_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-de20100627-a",
+        title: "Berlepsch-Ellerode | Hessen",
+        place: "Germany",
+        date: "2010 June 27",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/27/DE20100627_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-hr20100628-a",
+        title: "Sveti Martin | Istarska",
+        place: "Croatia",
+        date: "2010 June 28",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/28/HR20100628_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-cz20100628-a",
+        title: "Libouchec | Ustecky kraj",
+        place: "Czech Republic",
+        date: "2010 June 28",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/28/CZ20100628_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100628-a",
+        title: "Albeirate | Lombardia",
+        place: "Italy",
+        date: "2010 June 29",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/28/IT20100628_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-si20100628-a",
+        title: "unknown",
+        place: "Slovenia",
+        date: "2010 June 28",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/28/SI20100628_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-de20100629-a",
+        title: "Kaldauen | Nordrhein-Westfalen",
+        place: "Germany",
+        date: "2010 June 29",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/29/DE20100629_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100629-a",
+        title: "Merlana | Friuli-Venezia Giulia",
+        place: "Italy",
+        date: "2010 June 29",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/29/IT20100629_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100629-b",
+        title: "Spirano | Lombardia",
+        place: "Italy",
+        date: "2010 June 29",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/29/IT20100629_B_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100629-c",
+        title: "Bellocchi | Marche",
+        place: "Italy",
+        date: "2010 June 29",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/29/IT20100629_C_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-de20100630-a",
+        title: "Gross Schneen | Niedersachsen",
+        place: "Germany",
+        date: "2010 June 30",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/30/DE20100630_A_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-de20100630-b",
+        title: "Gross Schneen | Niedersachsen",
+        place: "Germany",
+        date: "2010 June 30",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/30/DE20100630_B_G.jpg",
+        tags: []
+      },
+      {
+        id: "cc-it20100630-a",
+        title: "Montacuto | Piemonte",
+        place: "Italy",
+        date: "2010 June 30",
+        year: 2010,
+        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/30/IT20100630_A_G.jpg",
+        tags: []
+      }
+    ];
+
+    // ----------------------------
+    // État + utilitaires
+    // ----------------------------
+    const state = {
+      filter: "all",
+      query: ""
+    };
+
+    // storage for user-added circles (saved as JSON in localStorage)
+    let USER_CIRCLES = [];
+    try{ USER_CIRCLES = JSON.parse(localStorage.getItem('userCircles') || '[]') || []; }catch(e){ USER_CIRCLES = []; }
+    function saveUserCircles(){ localStorage.setItem('userCircles', JSON.stringify(USER_CIRCLES)); }
+    function allCircles(){ return [...USER_CIRCLES, ...CIRCLES]; }
+
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+
+    function normalize(s){
+      return (s || "")
+        .toString()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+        .toLowerCase();
+    }
+
+    function matches(circle){
+      const q = normalize(state.query);
+      const tags = circle.tags || [];
+      const inFilter = state.filter === "all" || tags.includes(state.filter);
+      if(!q) return inFilter;
+
+      const blob = normalize([
+        circle.title, circle.place, circle.year, tags.join(" "),
+        circle.observation, circle.hypothesis, circle.code
+      ].join(" "));
+      return inFilter && blob.includes(q);
+    }
+
+    function renderCards(){
+      const root = $("#cards");
+      const items = allCircles().filter(matches);
+
+      root.innerHTML = items.map(c => {
+        const tags = (c.tags || []).map(t => `<span class="tag">${tagLabel(t)}</span>`).join("");
+        const metaDate = c.date ? c.date : c.year;
+        const photoSrc = c.photo || c.image;
+        const fallback = (c.photo && c.image) ? ` onerror="this.onerror=null;this.src='${escapeHtml(c.image)}'"` : "";
+        const img = photoSrc ? `<div class="thumb-wrap"><img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(c.title)}" class="thumb" loading="lazy"${fallback}/></div>` : "";
+        return `
+          <article class="cc glow" role="button" tabindex="0" data-id="${c.id}" aria-label="Ouvrir l'analyse : ${escapeHtml(c.title)}">
+            ${img}
+            <div class="top">
+              <h3>${escapeHtml(c.title)}</h3>
+              <span class="badge">${escapeHtml(c.year)}</span>
+            </div>
+            <div class="meta">${escapeHtml(c.place)} • ${escapeHtml(metaDate)}</div>
+            <div class="tagrow">${tags}</div>
+          </article>
+        `;
+      }).join("");
+
+      if(items.length === 0){
+        root.innerHTML = `
+          <div class="card pad" style="grid-column: 1 / -1;">
+            <b>Aucun résultat</b>
+            <p class="muted" style="margin:6px 0 0;">Essaie un autre mot-clé ou repasse le filtre sur “Tous”.</p>
+          </div>`;
+      }
+    }
+
+    function tagLabel(tag){
+      const map = {
+        geometrie: "Géométrie",
+        math: "Math",
+        symbolique: "Symbolique",
+        contemplation: "Contemplation"
+      };
+      return map[tag] || tag;
+    }
+
+    function escapeHtml(s){
+      return (s ?? "").toString().replace(/[&<>"']/g, m => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+      }[m]));
+    }
+
+    // ----------------------------
+    // Modal fiche
+    // ----------------------------
+    const modal = $("#modal");
+    function openCircle(id){
+      const c = allCircles().find(x => x.id === id);
+      if(!c) return;
+
+      $("#mTitle").textContent = c.title;
+      $("#mMeta").textContent = `${c.place} • ${c.date || c.year}`;
+      $("#mObs").textContent = c.observation || "Observation a completer.";
+      $("#mHyp").textContent = c.hypothesis || "Hypothese a completer.";
+      $("#mCode").textContent = c.code || "Lecture codee a completer.";
+      $("#mEx").textContent = c.exercise || "Exercice a completer.";
+
+      const tags = (c.tags||[]).map(t => `<span class="tag">${tagLabel(t)}</span>`).join("");
+      $("#mTags").innerHTML = tags;
+
+      // modal photo
+      const mImg = $("#mImage");
+      const mWrap = $("#mPhotoWrap");
+      if(mImg && mWrap){
+        const photoSrc = c.photo || c.image;
+        if(photoSrc){
+          mImg.onerror = null;
+          if(c.photo && c.image && c.photo !== c.image){
+            mImg.onerror = ()=>{ mImg.onerror = null; mImg.src = c.image; };
+          }
+          mImg.src = photoSrc;
+          mImg.alt = c.title || '';
+          mWrap.style.display = '';
+        } else {
+          mImg.src = '';
+          mImg.alt = '';
+          mWrap.style.display = 'none';
+        }
+      }
+
+      if(typeof modal.showModal === "function") modal.showModal();
+      else alert("Votre navigateur ne supporte pas <dialog>. Mettez à jour Chrome/Edge/Firefox.");
+
+      // show location on Leaflet map if available (defer a bit to ensure dialog is visible)
+      setTimeout(()=>{
+        if(typeof L !== 'undefined'){
+          try{
+            if(!window.modalMap){
+              window.modalMap = L.map('mMap', { attributionControl: false }).setView([0,0],2);
+              L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{ maxZoom:19 }).addTo(window.modalMap);
+            }
+            const lat = parseFloat(c.lat || c.latitude || (c.latlng && c.latlng[0]));
+            const lng = parseFloat(c.lng || c.longitude || (c.latlng && c.latlng[1]));
+            if(!isNaN(lat) && !isNaN(lng)){
+              window.modalMap.setView([lat,lng], 10);
+              if(window.modalMarker) window.modalMarker.setLatLng([lat,lng]);
+              else window.modalMarker = L.marker([lat,lng]).addTo(window.modalMap);
+            } else {
+              window.modalMap.setView([0,0],2);
+              if(window.modalMarker){ window.modalMap.removeLayer(window.modalMarker); window.modalMarker = null; }
+            }
+          }catch(e){/* ignore map errors */}
+        }
+      }, 60);
+    }
+
+    function closeModal(dlg){
+      if(dlg && dlg.open) dlg.close();
+    }
+
+    // ----------------------------
+    // Navigation active on scroll
+    // ----------------------------
+    const sections = ["accueil","methode","bibliotheque","apprendre","a-propos"].map(id => $("#"+id));
+    const navLinks = $$("#navLinks a");
+
+    function setActiveNav(hash){
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === hash));
+    }
+
+    const io = new IntersectionObserver((entries)=>{
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if(!visible) return;
+      const id = visible.target.id;
+      setActiveNav("#"+id);
+      history.replaceState(null, "", "#"+id);
+    }, {threshold:[0.2, 0.35, 0.5, 0.65]});
+
+    sections.forEach(s => s && io.observe(s));
+
+    // ----------------------------
+    // Events
+    // ----------------------------
+    document.addEventListener("click", (e)=>{
+      const card = e.target.closest(".cc");
+      if(card) openCircle(card.dataset.id);
+    });
+    document.addEventListener("keydown", (e)=>{
+      // ouvrir via clavier
+      const card = document.activeElement?.classList?.contains("cc") ? document.activeElement : null;
+      if(card && (e.key === "Enter" || e.key === " ")){
+        e.preventDefault();
+        openCircle(card.dataset.id);
+      }
+      // focus search Ctrl/
+      if((e.ctrlKey || e.metaKey) && e.key === "/"){
+        e.preventDefault();
+        $("#search").focus();
+      }
+      // Esc modals
+      if(e.key === "Escape"){
+        closeModal($("#modal"));
+        closeModal($("#manifest"));
+        closeModal($("#newsletter"));
+      }
+    });
+
+    // search
+    $("#search").addEventListener("input", (e)=>{
+      state.query = e.target.value || "";
+      renderCards();
+    });
+
+    // chips
+    $$(".chip").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        $$(".chip").forEach(b => b.setAttribute("aria-pressed","false"));
+        btn.setAttribute("aria-pressed","true");
+        state.filter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    // modal buttons
+    $("#mClose").addEventListener("click", ()=> closeModal(modal));
+    modal.addEventListener("click", (e)=>{
+      // close when clicking outside content
+      const rect = modal.getBoundingClientRect();
+      const inDialog = (rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right);
+      if(!inDialog) closeModal(modal);
+    });
+
+    // manifest
+    const manifest = $("#manifest");
+    $("#btnOpenManifest").addEventListener("click", ()=> manifest.showModal());
+    $("#manClose").addEventListener("click", ()=> closeModal(manifest));
+
+    // newsletter
+    const newsletter = $("#newsletter");
+    $("#btnNewsletter").addEventListener("click", ()=> newsletter.showModal());
+    $("#nlClose").addEventListener("click", ()=> closeModal(newsletter));
+    $("#nlLater").addEventListener("click", ()=> closeModal(newsletter));
+
+    $("#nlForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const email = new FormData(e.target).get("email");
+      $("#nlStatus").textContent = `✅ Inscription enregistrée (démo) : ${email}`;
+      e.target.reset();
+    });
+
+    // contact (démo)
+    $("#contactForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = fd.get("name");
+      $("#contactStatus").textContent = `✅ Merci ${name} — message enregistré (démo). Pour un envoi réel, connecte un backend / service email.`;
+      e.target.reset();
+    });
+
+    // random
+    $("#btnRandom").addEventListener("click", ()=>{
+      const pool = allCircles().filter(matches);
+      const source = pool.length ? pool : allCircles();
+      const pick = source[Math.floor(Math.random() * source.length)];
+      if(pick) openCircle(pick.id);
+      location.hash = "#bibliotheque";
+    });
+
+    // year
+    $("#year").textContent = new Date().getFullYear();
+
+    // initial render
+    renderCards();
+
+    // ----------------------------
+    // Add / Import / Export handlers (localStorage)
+    // ----------------------------
+    const addForm = $("#addForm");
+    const addStatus = $("#addStatus");
+    const exportBtn = $("#exportBtn");
+    const importFile = $("#importFile");
+
+    function makeId(){ return 'user-'+Date.now().toString(36); }
+
+    if(addForm){
+      addForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const fd = new FormData(addForm);
+        const title = fd.get('title') || 'Sans titre';
+        const place = fd.get('place') || '';
+        const date = fd.get('date') || '';
+        const year = fd.get('year') || (date ? new Date(date).getFullYear() : (new Date().getFullYear()));
+        const tags = (fd.get('tags') || '').split(',').map(s=>s.trim()).filter(Boolean);
+        const lat = fd.get('lat') || '';
+        const lng = fd.get('lng') || '';
+        const file = addForm.querySelector('input[type=file]').files[0];
+
+        function pushEntry(imageData){
+          const entry = {
+            id: makeId(), title, place, date, year: Number(year), image: imageData || '', tags, lat, lng
+          };
+          USER_CIRCLES.unshift(entry);
+          saveUserCircles();
+          renderCards();
+          addForm.reset();
+          if(addStatus) addStatus.textContent = '✅ Fiche ajoutée en local.';
+          setTimeout(()=> addStatus && (addStatus.textContent = ''), 3000);
+        }
+
+        if(file){
+          const reader = new FileReader();
+          reader.onload = ()=> pushEntry(reader.result);
+          reader.readAsDataURL(file);
+        } else {
+          pushEntry('');
+        }
+      });
+    }
+
+    if(exportBtn){
+      exportBtn.addEventListener('click', ()=>{
+        const data = JSON.stringify(USER_CIRCLES, null, 2);
+        const blob = new Blob([data], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'crop_circles_user.json'; document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    if(importFile){
+      importFile.addEventListener('change', (e)=>{
+        const f = e.target.files[0];
+        if(!f) return;
+        const r = new FileReader();
+        r.onload = ()=>{
+          try{
+            const imported = JSON.parse(r.result);
+            if(Array.isArray(imported)){
+              imported.forEach(item => { item.id = item.id || makeId(); USER_CIRCLES.unshift(item); });
+              saveUserCircles();
+              renderCards();
+              if(addStatus) addStatus.textContent = '✅ Import réussi.';
+              setTimeout(()=> addStatus && (addStatus.textContent = ''), 3000);
+            }
+          }catch(err){ if(addStatus) addStatus.textContent = 'Erreur d\'import: fichier JSON invalide.'; }
+        };
+        r.readAsText(f);
+        e.target.value = null;
+      });
+    }
+  </script>
+</body>
+</html>
