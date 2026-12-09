@@ -1,1809 +1,676 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Crop Codes — Décryptages géométriques & lectures symboliques</title>
-  <meta name="description" content="Un site de décryptage des crop circles : géométrie, mathématiques, symbolique universelle et pratiques de contemplation — sans dogme ni complotisme." />
-  <meta name="theme-color" content="#0b1220" />
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Space+Grotesk:wght@300;400;600&display=swap');
-    :root{
-      --bg:#060914;
-      --panel:#0b1426;
-      --panel2:#0a1222;
-      --text:#eef3ff;
-      --muted:#b1bfdc;
-      --line:rgba(255,255,255,.12);
-      --accent:#79baff;
-      --accent2:#6df1d6;
-      --warn:#ffd37a;
-      --ok:#63f2c6;
-      --bad:#ff6b6b;
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius: 18px;
-      --radius2: 26px;
-      --max: 1120px;
-      --display: "Cinzel", "Georgia", serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: "Space Grotesk", "Trebuchet MS", sans-serif;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family:var(--sans);
-      background:
-        radial-gradient(1100px 700px at 12% -10%, rgba(121,186,255,.22), transparent 60%),
-        radial-gradient(900px 600px at 90% 0%, rgba(255,255,255,.10), transparent 60%),
-        radial-gradient(1000px 700px at 80% 120%, rgba(255,255,255,.08), transparent 60%),
-        linear-gradient(180deg, var(--bg) 0%, #0b1220 55%, #060914 100%);
-      color:var(--text);
-      line-height:1.55;
-      position:relative;
-      overflow-x:hidden;
-    }
-    header, main, footer{position:relative; z-index:1}
-    a{color:inherit}
-    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
-    .skip{
-      position:absolute; left:-999px; top:10px;
-      background:var(--panel); border:1px solid var(--line);
-      padding:10px 12px; border-radius:12px;
-    }
-    .skip:focus{left:10px; z-index:9999}
-
-    /* Top nav */
-    header{
-      position:sticky; top:0; z-index:50;
-      backdrop-filter: blur(12px);
-      background: linear-gradient(to bottom, rgba(11,18,32,.85), rgba(11,18,32,.55));
-      border-bottom:1px solid var(--line);
-    }
-    .nav{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 0;
-      gap:14px;
-    }
-    .brand{
-      display:flex; align-items:center; gap:10px; text-decoration:none;
-      min-width: 220px;
-    }
-    .logo{
-      width:38px; height:38px; border-radius:14px;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(99,242,198,.9), rgba(99,242,198,0) 55%),
-        radial-gradient(circle at 70% 70%, rgba(74,163,255,.9), rgba(74,163,255,0) 55%),
-        linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,0));
-      border:1px solid rgba(255,255,255,.18);
-      box-shadow: 0 0 0 1px rgba(0,0,0,.25) inset;
-    }
-    .brand-title{display:flex; flex-direction:column; line-height:1.05}
-    .brand-title strong{letter-spacing:.4px}
-    .brand-title span{font-size:.86rem; color:var(--muted)}
-    nav ul{
-      list-style:none; margin:0; padding:0;
-      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-    nav a{
-      text-decoration:none;
-      padding:8px 10px;
-      border:1px solid transparent;
-      border-radius:12px;
-      color:var(--muted);
-    }
-    nav a:hover{color:var(--text); border-color:rgba(255,255,255,.10); background:rgba(255,255,255,.04)}
-    nav a.active{color:var(--text); border-color:rgba(74,163,255,.35); background:rgba(74,163,255,.10)}
-    .nav-actions{
-      display:flex; gap:8px; align-items:center; justify-content:flex-end;
-      min-width: 240px;
-    }
-    .btn{
-      appearance:none; border:1px solid rgba(255,255,255,.16);
-      background: rgba(255,255,255,.06);
-      color:var(--text);
-      padding:9px 12px;
-      border-radius:14px;
-      cursor:pointer;
-      box-shadow: 0 0 0 1px rgba(0,0,0,.20) inset;
-      transition: transform .08s ease, background .2s ease, border-color .2s ease;
-      font-weight:600;
-    }
-    .btn:hover{background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.22)}
-    .btn:active{transform: translateY(1px)}
-    .btn.primary{
-      border-color: rgba(74,163,255,.35);
-      background: linear-gradient(180deg, rgba(74,163,255,.22), rgba(74,163,255,.10));
-    }
-    .btn.ghost{background:transparent}
-    .pill{
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:999px;
-      padding:8px 10px;
-      display:flex; align-items:center; gap:8px;
-      background: rgba(255,255,255,.05);
-    }
-    .pill input{
-      width: 200px;
-      background: transparent;
-      border:0;
-      outline:none;
-      color:var(--text);
-      font-size:.95rem;
-    }
-    .pill input::placeholder{color:rgba(233,238,251,.45)}
-    .kbd{
-      font-family:var(--mono);
-      font-size:.75rem;
-      color:rgba(233,238,251,.75);
-      border:1px solid rgba(255,255,255,.14);
-      border-bottom-color: rgba(255,255,255,.22);
-      padding:2px 6px;
-      border-radius:8px;
-      background: rgba(0,0,0,.25);
-    }
-
-    /* Hero */
-    .hero{
-      padding: 34px 0 18px;
-    }
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap:18px;
-      align-items:stretch;
-    }
-    .card{
-      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
-      border:1px solid var(--line);
-      border-radius: var(--radius2);
-      box-shadow: var(--shadow);
-      overflow:hidden;
-    }
-    .hero-card{
-      padding: 22px;
-      position:relative;
-      min-height: 310px;
-    }
-    .hero-card::before{
-      content:"";
-      position:absolute; inset:-2px;
-      background:
-        radial-gradient(600px 220px at 20% 10%, rgba(99,242,198,.12), transparent 60%),
-        radial-gradient(700px 260px at 80% 0%, rgba(74,163,255,.16), transparent 65%);
-      pointer-events:none;
-    }
-    .hero-card > *{position:relative}
-    .eyebrow{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:6px 10px;
-      border-radius: 999px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.04);
-      color: rgba(233,238,251,.85);
-      font-size:.88rem;
-    }
-    .dot{
-      width:8px; height:8px; border-radius:50%;
-      background: var(--accent2);
-      box-shadow: 0 0 0 4px rgba(99,242,198,.10);
-    }
-    h1{
-      margin:14px 0 10px;
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      letter-spacing:.2px;
-      line-height:1.15;
-    }
-    .lead{color:rgba(233,238,251,.86); max-width: 68ch}
-    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
-    .mini{
-      padding:14px 16px;
-    }
-    .mini h3{margin:0 0 6px; font-size:1rem}
-    .mini p{margin:0; color:var(--muted); font-size:.95rem}
-    .mini-grid{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap:12px;
-      padding: 14px;
-    }
-    .badge{
-      display:inline-block;
-      font-family:var(--mono);
-      font-size:.78rem;
-      color: rgba(233,238,251,.85);
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.22);
-      padding:4px 8px;
-      border-radius: 999px;
-    }
-    h1, h2, h3{font-family:var(--display)}
-    .hero-visual{
-      position:relative;
-      padding:4px;
-    }
-    .photo-grid{
-      position:relative;
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      grid-template-rows: repeat(2, 120px);
-      gap:10px;
-      padding:12px;
-    }
-    .photo-grid .photo{
-      position:relative;
-      border-radius:16px;
-      overflow:hidden;
-      border:1px solid rgba(255,255,255,.14);
-      box-shadow: 0 20px 50px rgba(0,0,0,.45), 0 0 28px rgba(255,255,255,.08);
-      z-index:1;
-    }
-    .photo-grid .photo.main{grid-row: 1 / span 2}
-    .photo-grid img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      display:block;
-      filter:saturate(1.05) contrast(1.05);
-    }
-    .photo-grid .photo::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:
-        radial-gradient(420px 220px at 30% 10%, rgba(255,255,255,.25), transparent 60%),
-        linear-gradient(140deg, rgba(255,255,255,.12), rgba(255,255,255,0) 60%);
-      mix-blend-mode:screen;
-      pointer-events:none;
-    }
-    .photo-grid figcaption{
-      position:absolute;
-      left:10px;
-      bottom:10px;
-      font-size:.72rem;
-      color:var(--text);
-      padding:4px 8px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.18);
-      background: rgba(0,0,0,.45);
-      backdrop-filter: blur(6px);
-    }
-    .photo-grid .orb{
-      position:absolute;
-      width:160px;
-      height:160px;
-      border-radius:50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,0) 65%);
-      filter: blur(8px);
-      opacity:.85;
-      pointer-events:none;
-      z-index:0;
-    }
-    .photo-grid .orb.one{top:-30px; right:10%}
-    .photo-grid .orb.two{bottom:-50px; left:8%}
-    .photo-grid .orb.three{top:40%; right:-40px; width:110px; height:110px; opacity:.7}
-    .photo-note{
-      margin:0 14px 6px;
-      color:var(--muted);
-      font-size:.85rem;
-    }
-    .hero-visual .mini-grid{
-      border-top:1px solid rgba(255,255,255,.08);
-      padding-top:12px;
-      margin-top:6px;
-    }
-
-    /* Sections */
-    section{padding: 18px 0}
-    .section-head{
-      display:flex; align-items:flex-end; justify-content:space-between;
-      gap:14px;
-      margin-bottom: 12px;
-    }
-    h2{margin:0; font-size: 1.35rem}
-    .sub{margin:0; color:var(--muted); max-width: 72ch}
-    .grid-2{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
-    .grid-3{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
-    .pad{padding:16px}
-    .list{
-      margin:10px 0 0; padding:0;
-      list-style:none;
-      display:grid; gap:10px;
-    }
-    .li{
-      display:flex; gap:10px; align-items:flex-start;
-      padding:12px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
-      border-radius: 16px;
-    }
-    .li .ico{
-      width:34px; height:34px; border-radius: 14px;
-      display:grid; place-items:center;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.20);
-      flex: 0 0 auto;
-    }
-    .li b{display:block}
-    .li p{margin:2px 0 0; color:var(--muted); font-size:.95rem}
-    .muted{color:var(--muted)}
-    .small{font-size:.93rem}
-
-    /* Library / cards */
-    .filters{
-      display:flex; flex-wrap:wrap; gap:8px; align-items:center;
-    }
-    .chip{
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.04);
-      color: rgba(233,238,251,.88);
-      padding:7px 10px;
-      border-radius: 999px;
-      cursor:pointer;
-      font-size:.92rem;
-    }
-    .chip[aria-pressed="true"]{
-      border-color: rgba(74,163,255,.38);
-      background: rgba(74,163,255,.12);
-      color: var(--text);
-    }
-    .cards{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:12px;
-    }
-    .cc .thumb-wrap{ overflow:hidden; border-radius:12px; margin-bottom:10px; }
-    .cc .thumb{ width:100%; height:160px; object-fit:cover; display:block; border-radius:10px; border:1px solid rgba(255,255,255,.06); filter:saturate(1.05) contrast(1.05); }
-    /* Cosmic background & white lights */
-    body::before{
-      content:"";
-      position:fixed; inset:-8% -8%; pointer-events:none; z-index:0;
-      background:
-        radial-gradient(420px 420px at 12% 22%, rgba(255,255,255,.16), transparent 60%),
-        radial-gradient(520px 520px at 80% 0%, rgba(255,255,255,.12), transparent 62%),
-        radial-gradient(620px 620px at 70% 85%, rgba(255,255,255,.10), transparent 65%);
-      filter: blur(10px);
-      opacity:.9;
-    }
-    body::after{
-      content:"";
-      position:fixed; inset:0; pointer-events:none; z-index:0;
-      background-image:
-        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
-        radial-gradient(1.5px 1.5px at 30% 40%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
-        radial-gradient(1px 1px at 70% 10%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%),
-        radial-gradient(1.2px 1.2px at 50% 80%, rgba(255,255,255,.6), rgba(255,255,255,0) 60%),
-        radial-gradient(1.2px 1.2px at 85% 35%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
-        radial-gradient(1px 1px at 20% 75%, rgba(255,255,255,.65), rgba(255,255,255,0) 60%);
-      opacity:0.9; mix-blend-mode:screen;
-      animation: twinkle 8s ease-in-out infinite;
-      transform: translateZ(0);
-    }
-    @keyframes twinkle{
-      0%, 100%{opacity:0.8}
-      50%{opacity:1}
-    }
-
-    .glow{
-      box-shadow: 0 6px 40px rgba(255,255,255,.06), 0 0 30px rgba(255,255,255,.06) inset;
-    }
-    @keyframes floatIn{
-      from{opacity:0; transform: translateY(12px)}
-      to{opacity:1; transform: translateY(0)}
-    }
-    .hero-card, .hero-visual{animation: floatIn .8s ease both}
-    .cc{animation: floatIn .6s ease both}
-
-    .hero-card{ position:relative; overflow:visible }
-    .hero-card::after{
-      content:""; position:absolute; right:-60px; top:-40px; width:320px; height:320px; border-radius:50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), rgba(255,255,255,0) 50%);
-      filter: blur(18px); opacity:.85; pointer-events:none;
-    }
-
-    /* modal large image */
-    .modal-photo{ width:100%; text-align:center; margin-bottom:12px }
-    .modal-photo img{ max-width:100%; height:auto; border-radius:12px; box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 40px rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); }
-    /* map in modal */
-    #mMap{ width:100%; height:220px; border-radius:12px; margin-top:10px; border:1px solid rgba(255,255,255,.06); }
-    .cc{
-      padding:14px;
-      border-radius: var(--radius);
-      border:1px solid rgba(255,255,255,.10);
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      box-shadow: 0 8px 18px rgba(0,0,0,.25);
-      cursor:pointer;
-      transition: transform .08s ease, border-color .2s ease, background .2s ease;
-      min-height: 170px;
-    }
-    .cc:hover{
-      transform: translateY(-1px);
-      border-color: rgba(255,255,255,.18);
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
-    }
-    .cc .top{
-      display:flex; justify-content:space-between; gap:8px; align-items:flex-start;
-    }
-    .cc h3{margin:0; font-size:1.02rem; line-height:1.25}
-    .cc .meta{margin-top:6px; color:var(--muted); font-size:.9rem}
-    .tagrow{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
-    .tag{
-      font-size:.78rem;
-      padding:3px 8px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.14);
-      color: rgba(233,238,251,.82);
-      background: rgba(0,0,0,.18);
-    }
-
-    /* Modal */
-    dialog{
-      width:min(920px, calc(100% - 20px));
-      border:none;
-      padding:0;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
-      color: var(--text);
-      box-shadow: 0 30px 70px rgba(0,0,0,.55);
-      border:1px solid rgba(255,255,255,.14);
-    }
-    dialog::backdrop{
-      background: rgba(0,0,0,.60);
-      backdrop-filter: blur(6px);
-    }
-    .modal-head{
-      display:flex; align-items:flex-start; justify-content:space-between;
-      padding:16px 16px 10px;
-      border-bottom:1px solid rgba(255,255,255,.10);
-    }
-    .modal-head h3{margin:0}
-    .modal-body{padding: 14px 16px 16px}
-    .modal-grid{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
-    .panel{
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(0,0,0,.18);
-      border-radius: 18px;
-      padding: 12px;
-    }
-    .panel h4{margin:0 0 6px; font-size:1rem}
-    .panel p{margin:0; color:var(--muted)}
-    .close{
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.22);
-      color: var(--text);
-      border-radius: 14px;
-      width:40px; height:40px;
-      cursor:pointer;
-    }
-    .close:hover{background: rgba(255,255,255,.08)}
-    .hr{height:1px; background: rgba(255,255,255,.10); margin: 10px 0}
-
-    /* Footer */
-    footer{
-      padding: 26px 0 40px;
-      border-top:1px solid var(--line);
-      margin-top: 18px;
-      color: var(--muted);
-    }
-    .footer-grid{
-      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
-      align-items:flex-start;
-    }
-    .fine{
-      font-size:.9rem;
-      max-width: 85ch;
-    }
-
-    /* Responsive */
-    @media (max-width: 980px){
-      .hero-grid{grid-template-columns: 1fr}
-      .photo-grid{grid-template-columns: 1fr; grid-template-rows: auto}
-      .photo-grid .photo.main{grid-row:auto; min-height:220px}
-      .nav{flex-wrap:wrap}
-      .nav-actions{min-width: 100%}
-      .pill{width:100%}
-      .pill input{width:100%}
-      .grid-3{grid-template-columns: 1fr}
-      .grid-2{grid-template-columns: 1fr}
-      .cards{grid-template-columns: 1fr 1fr}
-      .modal-grid{grid-template-columns: 1fr}
-    }
-    @media (max-width: 560px){
-      .photo-grid .photo{min-height:140px}
-      nav ul{justify-content:flex-start}
-      .cards{grid-template-columns: 1fr}
-      .brand{min-width:auto}
-      .nav-actions{flex-direction:column; align-items:stretch}
-      .btn{width:100%}
-    }
-    @media (prefers-reduced-motion: reduce){
-      body::after{animation:none}
-      .hero-card, .hero-visual, .cc{animation:none}
-    }
-  </style>
-  <!-- Leaflet style for interactive map -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cercles dans les blés — Le site des crop circles</title>
+<meta name="description" content="Histoire, formations remarquables, témoignages, géométrie, hypothèses scientifiques et controverses : un dossier complet sur les crop circles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09141a; --bg2:#0e1d25; --panel:#112530; --line:#21424f;
+  --text:#f4f1e6; --muted:#a8c0c8; --wheat:#f5b82e; --wheat2:#ffd873;
+  --green:#38d9a9; --red:#ff8f6b; --blue:#6cb8ff;
+  --serif:'Fraunces',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 80% -10%,rgba(245,184,46,.13),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(56,217,169,.12),transparent 60%)}
+a{color:var(--wheat2)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,6vw,4.4rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:.6rem}
+h3{font-size:1.3rem;margin-bottom:.4rem}
+p{margin:.7rem 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(9,20,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none;white-space:nowrap;display:flex;gap:9px;align-items:center}
+.brand svg{width:26px;height:26px}
+nav.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;padding:7px 11px;border-radius:99px;white-space:nowrap}
+nav.menu a:hover{color:var(--text)}
+nav.menu a.on{background:var(--wheat);color:#1a1405}
+.page{display:none;padding:46px 0 80px;animation:fade .5s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{color:var(--wheat);text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:600}
+.lead{font-size:1.18rem;color:#d6e2e0;max-width:740px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:20px 0 30px}
+.hero h1 em{color:var(--wheat);font-style:italic}
+.hero-art{aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:11px 20px;border-radius:99px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid var(--wheat);color:var(--wheat2);cursor:pointer;background:none;font-family:inherit}
+.btn.fill{background:var(--wheat);color:#1a1405}
+.btn:hover{filter:brightness(1.1)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:inherit;display:block;transition:.2s}
+a.card:hover{border-color:var(--wheat);transform:translateY(-3px)}
+.card .n{font-family:var(--serif);color:var(--wheat);font-size:.95rem}
+.card h3{margin-top:4px}
+.card p{color:var(--muted);font-size:.93rem;margin:.3rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:34px 0}
+.stat{border-left:2px solid var(--wheat);padding:4px 0 4px 14px}
+.stat b{font-family:var(--serif);font-size:2.1rem;display:block;color:var(--wheat2)}
+.stat span{color:var(--muted);font-size:.88rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid}
+.t-ok{color:var(--green);border-color:var(--green)}
+.t-deb{color:var(--wheat);border-color:var(--wheat)}
+.t-no{color:var(--red);border-color:var(--red)}
+.t-info{color:var(--blue);border-color:var(--blue)}
+.callout{border:1px solid var(--line);border-left:3px solid var(--wheat);background:var(--bg2);padding:16px 20px;border-radius:10px;margin:22px 0}
+.callout.warn{border-left-color:var(--red)}
+.callout b{color:var(--wheat2)}
+.cols{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:20px}
+.formation{display:grid;grid-template-columns:200px 1fr;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}
+.formation svg{width:100%;height:auto;background:#06101a;border-radius:12px;border:1px solid var(--line)}
+.formation h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.formation .meta{color:var(--muted);font-size:.85rem}
+.formation ul{margin:.5rem 0 0 1.1rem;color:#d6e2e0;font-size:.95rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.formation{grid-template-columns:1fr}.formation svg{max-width:240px}}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px;display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:24px;align-items:center}
+.lab canvas,.lab svg{width:100%;height:auto;background:#06101a;border-radius:12px;border:1px solid var(--line);display:block}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.ctrl label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--muted)}
+.ctrl label b{color:var(--wheat2);font-weight:600}
+.ctrl input[type=range]{accent-color:var(--wheat);width:100%}
+.ctrl .row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:6px 12px;border-radius:99px;font-size:.82rem;cursor:pointer;font-family:inherit}
+.chip.on,.chip:hover{border-color:var(--wheat);color:var(--wheat2)}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.tabpanel{display:none}.tabpanel.on{display:block}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.93rem}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--wheat);font-size:.76rem;text-transform:uppercase;letter-spacing:.1em}
+.tl{position:relative;margin-top:22px;padding-left:26px;border-left:2px solid var(--line)}
+.tl .ev{position:relative;padding:0 0 22px}
+.tl .ev::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--wheat)}
+.tl .ev .y{font-family:var(--serif);color:var(--wheat2);font-size:1.15rem;font-weight:600}
+.tl .ev h4{font-family:var(--sans);font-size:1rem;font-weight:600;display:inline;margin-left:6px}
+.tl .ev p{color:#c5d6d6;margin:.25rem 0 0;font-size:.95rem}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;font-family:var(--serif);font-size:1.05rem}
+details p,details ul{color:#c5d6d6;font-size:.95rem}
+details ul{margin:.4rem 0 .4rem 1.2rem}
+.placeholder{border:1.5px dashed var(--wheat);border-radius:14px;padding:22px;background:rgba(245,184,46,.05);margin-top:22px}
+.placeholder dt{color:var(--wheat);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-top:12px}
+.placeholder dd{color:var(--muted);font-style:italic}
+.slider{margin:26px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.slider figure.slide{position:absolute;inset:0;opacity:0;transition:opacity 2s ease;border:0;border-radius:0;background:#000;pointer-events:none}
+.slider figure.slide.on{opacity:1;pointer-events:auto}
+.slider figure.slide button{height:100%}
+.slider figure.slide img{height:100%;max-height:none;object-fit:contain;position:relative}
+.slider figure.slide button::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(26px) brightness(.55)}
+.slider figure.slide.on img{animation:kb 16s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.slider .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--wheat);background:rgba(9,20,26,.7);color:var(--wheat2);font-size:1.3rem;cursor:pointer;z-index:3}
+.slider .nav:hover{background:var(--wheat);color:#1a1405}
+.slider .prev{left:14px}.slider .next{right:14px}
+.slider .dots{display:flex;gap:8px;justify-content:center;padding:12px 0 0}
+.slider .dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--wheat);background:none;cursor:pointer;padding:0}
+.slider .dot.on{background:var(--wheat)}
+.slider .scap{padding:6px 18px 18px;text-align:center;font-size:.92rem;color:#c5d6d6;min-height:96px}
+.slider .scap b{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--text);margin-bottom:3px}
+.slider .scap .credit{display:block;margin-top:6px;font-size:.8rem;color:var(--muted)}
+.slider .scap .credit.miss{color:var(--red)}
+.slider.single .nav,.slider.single .dots{display:none}
+@media(max-width:760px){.stage{aspect-ratio:4/3}}
+.gal{display:grid;gap:18px;margin:26px 0;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.gal:empty{display:none}
+.gal figure.wide{grid-column:1/-1}
+figure.im{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure.im button{display:block;width:100%;border:0;padding:0;background:#000;cursor:zoom-in;position:relative}
+figure.im img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover}
+figure.im .badge{position:absolute;left:12px;top:12px;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(9,20,26,.88);border:1px solid var(--wheat);color:var(--wheat2)}
+figure.im.ia .badge{border-color:var(--blue);color:var(--blue)}
+figure.im figcaption{padding:14px 16px 16px;font-size:.92rem;color:#c5d6d6}
+figure.im figcaption b{color:var(--text);font-family:var(--serif);font-size:1.02rem;display:block;margin-bottom:3px}
+figure.im .credit{display:block;margin-top:8px;font-size:.8rem;color:var(--muted)}
+figure.im .credit.miss{color:var(--red)}
+#lb{position:fixed;inset:0;background:rgba(3,9,13,.95);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;gap:12px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:80vh;border-radius:8px}
+#lb p{color:var(--muted);font-size:.9rem;max-width:800px;text-align:center}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.src a{display:block;margin:3px 0}
+</style>
 </head>
-
 <body>
-  <a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#accueil"><svg viewBox="0 0 40 40" fill="none" stroke="#f5b82e" stroke-width="1.6"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="8"/><circle cx="20" cy="9" r="3"/><circle cx="29.5" cy="25.5" r="3"/><circle cx="10.5" cy="25.5" r="3"/></svg>Cercles dans les blés</a>
+  <nav class="menu" id="menu">
+    <a href="#crop-circles">Les crop circles</a>
+    <a href="#formations">Grandes formations</a>
+    <a href="#geometrie">Géométrie</a>
+    <a href="#temoignages">Témoignages</a>
+    <a href="#origines">Origines</a>
+    <a href="#analyses">Analyses</a>
+    <a href="#hypnose">Hypnose</a>
+    <a href="#archives">Archives</a>
+  </nav>
+</div></header>
 
-  <header>
-    <div class="container">
-      <div class="nav">
-        <a class="brand" href="#accueil" aria-label="Aller à l'accueil">
-          <div class="logo" aria-hidden="true"></div>
-          <div class="brand-title">
-            <strong>Crop Codes</strong>
-            <span>Géométrie • Symbolique • Contemplation</span>
-          </div>
-        </a>
+<main class="wrap">
 
-        <nav aria-label="Navigation principale">
-          <ul id="navLinks">
-            <li><a href="#accueil" class="active">Accueil</a></li>
-            <li><a href="#methode">Méthode</a></li>
-            <li><a href="#bibliotheque">Bibliothèque</a></li>
-            <li><a href="#apprendre">Apprendre</a></li>
-            <li><a href="#a-propos">À propos</a></li>
-          </ul>
-        </nav>
-
-        <div class="nav-actions">
-          <div class="pill" title="Recherche (Ctrl /)">
-            <span aria-hidden="true">🔎</span>
-            <input id="search" type="search" placeholder="Rechercher un motif, une notion…" autocomplete="off" />
-            <span class="kbd">Ctrl</span><span class="kbd">/</span>
-          </div>
-          <button class="btn primary" id="btnNewsletter">Recevoir les analyses</button>
-        </div>
-      </div>
+<!-- ACCUEIL -->
+<section class="page" id="p-accueil">
+  <div class="hero">
+    <div>
+      <div class="kicker">Dossier d'enquête</div>
+      <h1>Des motifs dans les champs, des <em>questions</em> dans les esprits.</h1>
+      <p class="lead">Depuis plus de quarante ans, des figures géométriques apparaissent dans les blés, surtout dans le Wiltshire, en Angleterre. Art, canular, phénomène naturel ou message ? Ce site rassemble les faits, les témoignages et les débats, en distinguant ce qui est établi de ce qui reste discuté.</p>
+      <div class="btns"><a class="btn fill" href="#crop-circles">Commencer par l'histoire</a><a class="btn" href="#formations">Voir les formations</a></div>
     </div>
-  </header>
+    <svg class="hero-art" id="heroArt" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  </div>
 
-  <main id="main">
-    <!-- HERO -->
-    <section id="accueil" class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="card hero-card">
-            <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Lecture objective, symbolique et non-dogmatique</div>
-            <h1>Décrypter les crop circles comme un langage de formes : <br/>géométrie, constantes, symboles, “vibration”.</h1>
-            <p class="lead">
-              Ici, on ne te demande pas de “croire”. On observe des figures réelles, on décrit leur structure, puis on propose des lectures
-              <b>argumentées</b> (géométriques, mathématiques, symboliques) et des pratiques de contemplation — sans complotisme ni certitudes imposées.
-            </p>
-            <div class="hero-actions">
-              <a class="btn primary" href="#bibliotheque">Explorer les décryptages</a>
-              <a class="btn ghost" href="#methode">Voir la méthode</a>
-              <button class="btn" id="btnRandom">Décodage au hasard</button>
-            </div>
-            <div class="hr"></div>
-            <p class="muted small">
-              Position éditoriale : <b>origines multiples possibles</b> (humaine, naturelle, inconnue). On analyse d’abord la forme, ensuite le sens.
-            </p>
-          </div>
+  <div class="stats">
+    <div class="stat"><b>≈ 10 000</b><span>formations signalées dans le monde en 2001</span></div>
+    <div class="stat"><b>409</b><span>cercles dans la formation de Milk Hill (2001)</span></div>
+    <div class="stat"><b>151</b><span>cercles dans le « Julia Set » de Stonehenge (1996)</span></div>
+    <div class="stat"><b>1991</b><span>les deux Britanniques Doug et Dave avouent leurs canulars</span></div>
+  </div>
 
-          <div class="card hero-visual glow">
-            <div class="photo-grid">
-              <span class="orb one" aria-hidden="true"></span>
-              <span class="orb two" aria-hidden="true"></span>
-              <span class="orb three" aria-hidden="true"></span>
-              <figure class="photo main">
-                <img src="assets/photos/cc-spirale-phi.jpg" alt="Crop circle spiral" loading="lazy" onerror="this.onerror=null;this.src='assets/images/cc-spirale-phi.svg';" />
-                <figcaption>Spiral - Wiltshire</figcaption>
-              </figure>
-              <figure class="photo">
-                <img src="assets/photos/cc-rosette-mandala.jpg" alt="Crop circle rosette" loading="lazy" onerror="this.onerror=null;this.src='assets/images/cc-rosette-mandala.svg';" />
-              </figure>
-              <figure class="photo">
-                <img src="assets/photos/cc-fractal-living.jpg" alt="Crop circle fractal" loading="lazy" onerror="this.onerror=null;this.src='assets/images/cc-fractal-living.svg';" />
-              </figure>
-            </div>
-            <p class="photo-note">Photos demo - remplace avec tes images (assets/photos).</p>
-            <div class="mini-grid">
-              <div class="mini">
-                <span class="badge">CADRE</span>
-                <h3>4 axes d’analyse</h3>
-                <p>Géométrie • Mathématiques • Symbolique • Contemplation.</p>
-              </div>
-              <div class="mini">
-                <span class="badge">OUTIL</span>
-                <h3>Lectures “codées”</h3>
-                <p>Symétries, proportions, familles de motifs, analogies (mandala, nature).</p>
-              </div>
-              <div class="mini">
-                <span class="badge">PRATIQUE</span>
-                <h3>Approche vibratoire</h3>
-                <p>Rituels simples : regard, respiration, intention, journal de perception.</p>
-              </div>
-              <div class="mini">
-                <span class="badge">ÉTHIQUE</span>
-                <h3>Pas de dogme</h3>
-                <p>On propose des hypothèses, tu gardes ton discernement.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <h2>Les huit rubriques</h2>
+  <div class="grid">
+    <a class="card" href="#crop-circles"><div class="n">01</div><h3>Les crop circles</h3><p>Définition, histoire et évolution des formations.</p></a>
+    <a class="card" href="#formations"><div class="n">02</div><h3>Les grandes formations</h3><p>Julia Set, Milk Hill, Chilbolton… analyses des plus célèbres.</p></a>
+    <a class="card" href="#geometrie"><div class="n">03</div><h3>Géométrie et mathématiques</h3><p>Symétrie, fractales, proportions : explorez-les en direct.</p></a>
+    <a class="card" href="#temoignages"><div class="n">04</div><h3>Témoignages</h3><p>Observations, enquêtes et récits, avec leur degré de fiabilité.</p></a>
+    <a class="card" href="#origines"><div class="n">05</div><h3>Les origines possibles</h3><p>Humaines, naturelles et hypothèses non conventionnelles.</p></a>
+    <a class="card" href="#analyses"><div class="n">06</div><h3>Analyses scientifiques</h3><p>Sols, végétaux, mesures et expérimentations.</p></a>
+    <a class="card" href="#hypnose"><div class="n">07</div><h3>Hypnose et expériences</h3><p>Les témoignages issus de l'émission.</p></a>
+    <a class="card" href="#archives"><div class="n">08</div><h3>Archives</h3><p>Chronologie des apparitions et documentation.</p></a>
+  </div>
 
-    <!-- METHODE -->
-    <section id="methode">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Méthode de décryptage</h2>
-            <p class="sub">Une grille simple pour analyser un motif sans projection excessive : d’abord la structure, ensuite les hypothèses de sens.</p>
-          </div>
-          <button class="btn" id="btnOpenManifest">Lire le manifeste</button>
-        </div>
+  <div class="callout"><b>Notre méthode.</b> Chaque affirmation est étiquetée :
+    <span class="tag t-ok">Établi</span> <span class="tag t-deb">Débattu</span> <span class="tag t-no">Non démontré</span>.
+    Le consensus scientifique actuel attribue les crop circles à des auteurs humains ; les autres hypothèses sont présentées avec l'état réel de leurs preuves, pour que vous puissiez juger par vous-même.</div>
+</section>
 
-        <div class="grid-2">
-          <div class="card pad">
-            <h3 style="margin:0 0 8px;">Étape 1 — Description “froide”</h3>
-            <ul class="list">
-              <li class="li">
-                <div class="ico" aria-hidden="true">①</div>
-                <div>
-                  <b>Forme & familles</b>
-                  <p>Cercle / rosette / spirale / fractale / “glyphes” / partitions radiales.</p>
-                </div>
-              </li>
-              <li class="li">
-                <div class="ico" aria-hidden="true">②</div>
-                <div>
-                  <b>Mesures</b>
-                  <p>Nombre d’anneaux, répétitions, symétries, ratio entre zones, “pas” (segments).</p>
-                </div>
-              </li>
-              <li class="li">
-                <div class="ico" aria-hidden="true">③</div>
-                <div>
-                  <b>Topologie</b>
-                  <p>Transitions, niveaux, “portes”, ruptures, centre/absence de centre.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
+<!-- 01 CROP CIRCLES -->
+<section class="page" id="p-crop-circles">
+  <div class="kicker">Rubrique 01</div>
+  <h2>Les crop circles</h2>
+  <p class="lead">Un crop circle (ou « cercle de culture », « formation ») est un motif créé par l'aplatissement de céréales — blé, orge, seigle, maïs, colza — dessinant cercles, anneaux, spirales ou figures complexes.</p>
 
-          <div class="card pad">
-            <h3 style="margin:0 0 8px;">Étape 2 — Lecture “chaude” (hypothèses)</h3>
-            <ul class="list">
-              <li class="li">
-                <div class="ico" aria-hidden="true">✦</div>
-                <div>
-                  <b>Symbolique universelle</b>
-                  <p>Mandalas, cycles, intégration, polarités, passage d’échelle (du local au global).</p>
-                </div>
-              </li>
-              <li class="li">
-                <div class="ico" aria-hidden="true">π</div>
-                <div>
-                  <b>Constantes & croissance</b>
-                  <p>Fibonacci, φ, π, fractales : langage d’harmonie et d’organisation du vivant.</p>
-                </div>
-              </li>
-              <li class="li">
-                <div class="ico" aria-hidden="true">☉</div>
-                <div>
-                  <b>Contemplation / “vibratoire”</b>
-                  <p>Pratiques d’attention : perception, intention, respiration, silence, notes personnelles.</p>
-                </div>
-              </li>
-            </ul>
-            <p class="muted small" style="margin:10px 0 0;">
-              Important : une lecture est <b>une proposition</b>. On évite les certitudes, on documente les raisons.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="slider" id="slider" role="region" aria-roledescription="carrousel" aria-label="Photographies de formations célèbres"></div>
+  <div class="cols">
+    <div class="card"><h3>Définition</h3><p>Les tiges sont couchées, pas coupées, et restent le plus souvent vivantes. Les bords sont nets et la couche de tiges couchées est parfois organisée en tourbillons ou en strates. Les formations apparaissent généralement durant la nuit, même si quelques-unes sont rapportées en plein jour.</p></div>
+    <div class="card"><h3>Où et quand ?</h3><p>La saison va de mai à août, quand les cultures sont hautes. Au Royaume-Uni, les formations se concentrent près des routes, des zones habitées et des sites patrimoniaux comme Stonehenge ou Avebury. Le Wiltshire en est le cœur historique.</p></div>
+    <div class="card"><h3>À ne pas confondre</h3><p>Les « cropmarks » archéologiques, visibles depuis le ciel quand des vestiges enterrés modifient la croissance, ne surgissent pas en une nuit et reviennent aux mêmes endroits chaque année.</p></div>
+  </div>
 
-    <!-- BIBLIOTHEQUE -->
-    <section id="bibliotheque">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Bibliothèque de décryptages</h2>
-            <p class="sub">Exemples de fiches (tu pourras les remplacer par tes vrais crop circles). Clique sur une carte pour ouvrir l’analyse.</p>
-          </div>
-          <div class="filters" aria-label="Filtres">
-            <button class="chip" data-filter="all" aria-pressed="true">Tous</button>
-            <button class="chip" data-filter="geometrie" aria-pressed="false">Géométrie</button>
-            <button class="chip" data-filter="math" aria-pressed="false">Math</button>
-            <button class="chip" data-filter="symbolique" aria-pressed="false">Symbolique</button>
-            <button class="chip" data-filter="contemplation" aria-pressed="false">Contemplation</button>
-          </div>
-        </div>
+  <h2 style="margin-top:44px">Histoire et évolution</h2>
+  <div class="tl">
+    <div class="ev"><span class="y">1678</span><h4>Le « Mowing-Devil »</h4><p>Un pamphlet anglais du Hertfordshire raconte qu'un champ d'avoine aurait été fauché par le Diable. Souvent cité comme première « représentation » d'un crop circle, il décrit pourtant des tiges coupées, non couchées : le chercheur Jim Schnabel n'y voit pas un précédent historique. <span class="tag t-deb">Débattu</span></p></div>
+    <div class="ev"><span class="y">1686</span><h4>Robert Plot</h4><p>Le naturaliste évoque des anneaux de champignons dans le Staffordshire et propose des courants d'air venus du ciel. Terence Meaden rapprochera cette idée des cercles modernes en 1991.</p></div>
+    <div class="ev"><span class="y">1966</span><h4>Les « nids de soucoupes » de Tully</h4><p>En Australie (Queensland), un fermier affirme avoir vu un engin en forme de soucoupe s'élever d'un marais ; on découvre un cercle de roseaux aplatis. L'affaire inspirera les futurs faussaires. <span class="tag t-ok">Documenté</span></p></div>
+    <div class="ev"><span class="y">Fin des années 1970</span><h4>Les débuts dans le Wiltshire</h4><p>Doug Bower et Dave Chorley disent avoir commencé, après un verre au pub, à fabriquer des « nids de soucoupes » (1976 ou 1978 selon les sources) avec une planche, une corde et une casquette munie d'un fil pour marcher droit.</p></div>
+    <div class="ev"><span class="y">1980</span><h4>La théorie du tourbillon</h4><p>Le météorologue Terence Meaden propose que l'air tourbillonnant, stabilisé par le relief des collines du sud de l'Angleterre, puisse tracer des cercles.</p></div>
+    <div class="ev"><span class="y">Années 1980–1990</span><h4>Des cercles aux pictogrammes</h4><p>Face à cette théorie, Doug et Dave ajoutent des anneaux, puis des figures complexes, pour la contredire. Les « pictogrammes » se multiplient et d'autres groupes prennent le relais.</p></div>
+    <div class="ev"><span class="y">1991</span><h4>L'aveu</h4><p>Bower et Chorley, alors âgés de 67 et 62 ans, déclarent à la presse avoir fabriqué plus de 200 cercles et en font la démonstration. Beaucoup de passionnés refusent d'y voir une explication générale. <span class="tag t-ok">Établi</span></p></div>
+    <div class="ev"><span class="y">1996–2001</span><h4>L'âge d'or des fractales</h4><p>Julia Set (Stonehenge, 1996), flocon de Koch (Silbury Hill, 1997), Milk Hill et Chilbolton (2001) : tailles et complexité explosent.</p></div>
+    <div class="ev"><span class="y">Depuis 2001</span><h4>Mondialisation</h4><p>Des formations sont signalées dans de nombreux pays. En France, une vague de plusieurs formations a eu lieu en juin 2019.</p></div>
+  </div>
+</section>
 
-          <div class="card pad" style="margin-bottom:12px;">
-            <h3 style="margin:0 0 8px;">Ajouter une fiche / importer</h3>
-            <form id="addForm" style="display:grid; gap:8px;">
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input name="title" placeholder="Titre" style="flex:1; padding:8px; border-radius:10px;" required />
-                <input name="place" placeholder="Lieu (ex: Wiltshire, UK)" style="flex:1; padding:8px; border-radius:10px;" />
-              </div>
-              <div style="display:flex; gap:8px;">
-                <input name="date" type="date" style="padding:8px; border-radius:10px;" />
-                <input name="year" type="number" placeholder="Année" style="width:120px; padding:8px; border-radius:10px;" />
-                <input name="tags" placeholder="tags (séparés par ,)" style="flex:1; padding:8px; border-radius:10px;" />
-              </div>
-              <div style="display:flex; gap:8px;">
-                <input name="lat" placeholder="Lat" style="width:140px; padding:8px; border-radius:10px;" />
-                <input name="lng" placeholder="Lng" style="width:140px; padding:8px; border-radius:10px;" />
-                <input type="file" name="image" accept="image/*" />
-              </div>
-              <div style="display:flex; gap:8px;">
-                <button class="btn primary" type="submit">Ajouter</button>
-                <button class="btn" type="button" id="exportBtn">Exporter JSON</button>
-                <label class="btn" style="display:inline-flex; align-items:center; gap:8px; padding:8px 12px; cursor:pointer;">
-                  Importer
-                  <input id="importFile" type="file" accept="application/json" style="display:none" />
-                </label>
-              </div>
-              <p class="muted small" id="addStatus" aria-live="polite" style="margin:0"></p>
-            </form>
-          </div>
+<!-- 02 FORMATIONS -->
+<section class="page" id="p-formations">
+  <div class="kicker">Rubrique 02</div>
+  <h2>Les grandes formations</h2>
+  <p class="lead">Un choix de formations devenues emblématiques. Les schémas ci-dessous sont des reconstitutions stylisées pour illustrer le principe de chaque figure, pas des relevés précis.</p>
+  <div class="callout"><b>Images et droits.</b> Chaque image du site indique sa nature (photographie ou illustration générée par IA) et sa source. Les schémas des fiches ci-dessous sont des reconstitutions stylisées.</div>
+  <div class="gal" data-slot="formations"></div>
+  <div id="formList"></div>
+</section>
 
-        <div class="card pad" style="margin-bottom:12px;">
-          <div class="grid-2" style="gap:10px; align-items:center;">
-            <div>
-              <b>Conseil éditorial</b>
-              <p class="muted small" style="margin:6px 0 0;">
-                Pour rester “objectif”, chaque fiche suit le même format : <b>Observations</b> → <b>Hypothèses</b> → <b>Exercice</b>.
-              </p>
-            </div>
-            <div class="muted small" style="text-align:right;">
-              Astuce : utilise la recherche en haut (Ctrl /) + les filtres.
-            </div>
-          </div>
-        </div>
+<!-- 03 GEOMETRIE -->
+<section class="page" id="p-geometrie">
+  <div class="kicker">Rubrique 03</div>
+  <h2>Géométrie et mathématiques</h2>
+  <p class="lead">Les crop circles fascinent par leur rigueur : symétries, spirales, fractales, proportions. Voici de quoi les manipuler soi-même — et comprendre pourquoi cette rigueur n'exclut pas l'origine humaine.</p>
 
-        <div id="cards" class="cards" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- APPRENDRE -->
-    <section id="apprendre">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Apprendre à décoder</h2>
-            <p class="sub">Une progression en 3 niveaux pour former les visiteurs (et créer un vrai “chemin” sur ton site).</p>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="card pad">
-            <span class="badge">NIVEAU 1</span>
-            <h3 style="margin:8px 0 6px;">Observer</h3>
-            <p class="muted small" style="margin:0 0 10px;">Développer une lecture structurelle.</p>
-            <ul class="list">
-              <li class="li"><div class="ico" aria-hidden="true">◯</div><div><b>Centres & anneaux</b><p>Compter, comparer, classer.</p></div></li>
-              <li class="li"><div class="ico" aria-hidden="true">⟂</div><div><b>Axes & symétries</b><p>Repérer les répétitions et ruptures.</p></div></li>
-              <li class="li"><div class="ico" aria-hidden="true">∿</div><div><b>Spirales</b><p>Sens de rotation, “pas”, expansion/ contraction.</p></div></li>
-            </ul>
-          </div>
-
-          <div class="card pad">
-            <span class="badge">NIVEAU 2</span>
-            <h3 style="margin:8px 0 6px;">Relier</h3>
-            <p class="muted small" style="margin:0 0 10px;">Mettre en relation avec des langages connus.</p>
-            <ul class="list">
-              <li class="li"><div class="ico" aria-hidden="true">φ</div><div><b>Proportions</b><p>Rapports, séries, “harmonie”.</p></div></li>
-              <li class="li"><div class="ico" aria-hidden="true">✦</div><div><b>Mandalas</b><p>Centre, intégration, cycle.</p></div></li>
-              <li class="li"><div class="ico" aria-hidden="true">⌁</div><div><b>Nature</b><p>Coquillages, fleurs, galaxies.</p></div></li>
-            </ul>
-          </div>
-
-          <div class="card pad">
-            <span class="badge">NIVEAU 3</span>
-            <h3 style="margin:8px 0 6px;">Intégrer</h3>
-            <p class="muted small" style="margin:0 0 10px;">Faire l’expérience intérieure, sans dogme.</p>
-            <ul class="list">
-              <li class="li"><div class="ico" aria-hidden="true">☉</div><div><b>Contemplation</b><p>Regard lent, respiration, silence.</p></div></li>
-              <li class="li"><div class="ico" aria-hidden="true">✎</div><div><b>Journal</b><p>Noter perceptions, symboles, synchronicités.</p></div></li>
-              <li class="li"><div class="ico" aria-hidden="true">⚑</div><div><b>Discernement</b><p>Hypothèses ≠ vérité. Toujours justifier.</p></div></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- A PROPOS -->
-    <section id="a-propos">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>À propos</h2>
-            <p class="sub">Clarifier ton intention + rassurer les visiteurs (et éviter l’étiquette “complot”).</p>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card pad">
-            <h3 style="margin:0 0 8px;">Mission</h3>
-            <p class="muted">
-              Offrir un espace de décryptage qui valorise la <b>forme</b> (géométrie, structure, harmonie), propose des lectures
-              <b>symboliques</b> argumentées, et invite à une pratique de contemplation — sans imposer une cause unique ni une croyance.
-            </p>
-            <div class="hr"></div>
-            <h3 style="margin:0 0 8px;">Ce que le site n’est pas</h3>
-            <ul class="list">
-              <li class="li"><div class="ico" aria-hidden="true">✕</div><div><b>Pas un site de “révélations”</b><p>Pas d’accusations, pas de narratifs politiques.</p></div></li>
-              <li class="li"><div class="ico" aria-hidden="true">✕</div><div><b>Pas de certitudes imposées</b><p>On sépare observations / hypothèses / ressentis.</p></div></li>
-            </ul>
-          </div>
-
-          <div class="card pad">
-            <h3 style="margin:0 0 8px;">Contact & contributions</h3>
-            <p class="muted small" style="margin:0 0 10px;">
-              Tu peux remplacer ce bloc par un vrai formulaire (ou intégrer Mailchimp / Brevo plus tard).
-            </p>
-
-            <form id="contactForm">
-              <div style="display:grid; gap:10px;">
-                <label>
-                  <span class="muted small">Nom / pseudo</span><br/>
-                  <input required name="name" style="width:100%; margin-top:6px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18); color:var(--text); outline:none;"
-                    placeholder="Ex : Skander" />
-                </label>
-                <label>
-                  <span class="muted small">Email</span><br/>
-                  <input required type="email" name="email" style="width:100%; margin-top:6px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18); color:var(--text); outline:none;"
-                    placeholder="exemple@mail.com" />
-                </label>
-                <label>
-                  <span class="muted small">Message</span><br/>
-                  <textarea required name="message" rows="5" style="width:100%; margin-top:6px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18); color:var(--text); outline:none; resize:vertical;"
-                    placeholder="Ton idée, une suggestion de motif à analyser, etc."></textarea>
-                </label>
-
-                <button class="btn primary" type="submit">Envoyer</button>
-                <p class="muted small" style="margin:0" id="contactStatus" aria-live="polite"></p>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <div class="logo" aria-hidden="true" style="width:34px;height:34px;border-radius:14px;"></div>
-              <div>
-                <b>Crop Codes</b><br/>
-                <span class="muted small">Décryptages géométriques & lectures symboliques</span>
-              </div>
-            </div>
-          </div>
-          <div class="fine">
-            <b>Note importante</b> : ce site propose des analyses et exercices de contemplation. Il ne constitue pas une preuve d’une origine unique des crop circles.
-            Les hypothèses sont présentées comme telles. © <span id="year"></span>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </main>
-
-  <!-- MODAL: fiche crop circle -->
-  <dialog id="modal">
-    <div class="modal-head">
-      <div>
-        <h3 id="mTitle">Titre</h3>
-        <div id="mMeta" class="muted small" style="margin-top:4px;"></div>
-      </div>
-      <button class="close" id="mClose" aria-label="Fermer">✕</button>
+  <div class="gal" data-slot="geometrie"></div>
+  <h3 style="margin-top:34px">Spirale d'or et phyllotaxie</h3>
+  <p>Beaucoup de formations en spirale ressemblent à la disposition des graines d'un tournesol : chaque élément tourne de l'« angle d'or » (≈ 137,5°) par rapport au précédent.</p>
+  <div class="lab">
+    <svg id="phySvg" viewBox="-100 -100 200 200"></svg>
+    <div class="ctrl">
+      <label>Nombre de cercles : <b id="phyNv">120</b><input type="range" id="phyN" min="5" max="400" value="120"></label>
+      <label>Angle entre deux cercles : <b id="phyAv">137.5°</b><input type="range" id="phyA" min="100" max="180" step="0.1" value="137.5"></label>
+      <div class="row"><button class="chip" data-a="137.5">Angle d'or 137,5°</button><button class="chip" data-a="120">120° (trois bras)</button><button class="chip" data-a="144">144° (cinq bras)</button></div>
+      <p style="font-size:.88rem;color:var(--muted)">Avec l'angle d'or, aucune « raie » ne se forme : la répartition est la plus régulière. Un autre angle fait apparaître des bras, comme dans les galaxies de blé.</p>
     </div>
-    <div class="modal-body">
-      <div class="modal-photo" id="mPhotoWrap" style="display:none">
-        <img id="mImage" src="" alt="" />
-      </div>
-      <div class="modal-grid">
-        <div class="panel">
-          <h4>Observations (structure)</h4>
-          <p id="mObs"></p>
-        </div>
-        <div class="panel">
-          <h4>Hypothèses (sens)</h4>
-          <p id="mHyp"></p>
-        </div>
-        <div class="panel">
-          <h4>Lecture “codée”</h4>
-          <p id="mCode"></p>
-        </div>
-        <div class="panel">
-          <h4>Exercice de contemplation</h4>
-          <p id="mEx"></p>
-        </div>
-      </div>
+  </div>
 
-      <div class="hr"></div>
-      <div class="panel">
-        <h4>Tags</h4>
-        <div id="mTags" class="tagrow" style="margin-top:8px;"></div>
-      </div>
-      <div class="panel" style="margin-top:10px;">
-        <h4>Localisation</h4>
-        <div id="mMap"></div>
-      </div>
+  <h3 style="margin-top:44px">Ensemble de Julia (fractale)</h3>
+  <p>Le « Julia Set » de 1996 évoque cette fractale : on itère z → z² + c et on observe si la suite reste bornée. Le motif se répète à toutes les échelles.</p>
+  <div class="lab">
+    <canvas id="julia" width="320" height="320"></canvas>
+    <div class="ctrl">
+      <label>Constante c (partie réelle) : <b id="jrv">-0.70</b><input type="range" id="jr" min="-1" max="0.4" step="0.01" value="-0.7"></label>
+      <label>Constante c (partie imaginaire) : <b id="jiv">0.27</b><input type="range" id="ji" min="-1" max="1" step="0.01" value="0.27"></label>
+      <div class="row"><button class="chip" data-c="-0.7,0.27">Spirale</button><button class="chip" data-c="-0.12,0.75">Lapin de Douady</button><button class="chip" data-c="0.28,0.01">Dendrite</button></div>
     </div>
-  </dialog>
+  </div>
 
-  <!-- MODAL: manifeste -->
-  <dialog id="manifest">
-    <div class="modal-head">
-      <div>
-        <h3>Manifeste éditorial</h3>
-        <div class="muted small" style="margin-top:4px;">Une ligne claire : observation d’abord, hypothèses ensuite.</div>
-      </div>
-      <button class="close" id="manClose" aria-label="Fermer">✕</button>
+  <h3 style="margin-top:44px">Flocon de Koch</h3>
+  <p>Une formation de 1997 près de Silbury Hill a reproduit cette figure : on remplace chaque tiers de côté par une pointe, indéfiniment. Le périmètre croît sans limite pour une aire finie.</p>
+  <div class="lab">
+    <svg id="kochSvg" viewBox="-110 -100 220 200"></svg>
+    <div class="ctrl">
+      <label>Itérations : <b id="kochNv">3</b><input type="range" id="kochN" min="0" max="5" value="3"></label>
+      <p style="font-size:.88rem;color:var(--muted)">Nombre de côtés : <b id="kochSides">192</b> — il est multiplié par 4 à chaque itération.</p>
     </div>
-    <div class="modal-body">
-      <div class="panel">
-        <h4>Ce que nous faisons</h4>
-        <p class="muted">
-          Nous partons de formes géométriques observables. Nous décrivons leurs structures (axes, ratios, symétries, transitions).
-          Puis nous proposons des lectures possibles : mathématiques (constantes), symboliques (archétypes) et contemplatives (pratiques d’attention).
-        </p>
-      </div>
-      <div class="panel" style="margin-top:10px;">
-        <h4>Ce que nous évitons</h4>
-        <p class="muted">
-          Les certitudes non démontrées, les narratifs politiques, les accusations globales. Ici, une hypothèse doit être justifiée par la forme,
-          ou présentée comme un ressenti personnel.
-        </p>
-      </div>
-      <div class="panel" style="margin-top:10px;">
-        <h4>Invitation</h4>
-        <p class="muted">
-          Considère ces motifs comme un “langage de structure”. Même si l’origine est humaine, naturelle ou inconnue, la forme peut agir comme un miroir :
-          elle invite à l’attention, à l’harmonie, au passage d’échelle.
-        </p>
-      </div>
+  </div>
+
+  <h3 style="margin-top:44px">Symétrie en rosace</h3>
+  <div class="lab">
+    <svg id="rosSvg" viewBox="-100 -100 200 200"></svg>
+    <div class="ctrl">
+      <label>Axes de symétrie : <b id="rosNv">6</b><input type="range" id="rosN" min="3" max="12" value="6"></label>
+      <p style="font-size:.88rem;color:var(--muted)">Six cercles de même taille s'ajustent exactement autour d'un septième : c'est la base de l'« hexagone », de la « fleur de vie » et de nombreuses formations à six branches.</p>
     </div>
-  </dialog>
+  </div>
 
-  <!-- MODAL: newsletter -->
-  <dialog id="newsletter">
-    <div class="modal-head">
-      <div>
-        <h3>Recevoir les analyses</h3>
-        <div class="muted small" style="margin-top:4px;">Version démo : envoi local (pas d’email réel).</div>
-      </div>
-      <button class="close" id="nlClose" aria-label="Fermer">✕</button>
-    </div>
-    <div class="modal-body">
-      <form id="nlForm">
-        <div class="panel">
-          <label class="muted small">Email</label><br/>
-          <input required type="email" name="email" style="width:100%; margin-top:6px; padding:11px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18); color:var(--text); outline:none;"
-            placeholder="exemple@mail.com" />
-          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-            <button class="btn primary" type="submit">S’inscrire</button>
-            <button class="btn" type="button" id="nlLater">Plus tard</button>
-          </div>
-          <p class="muted small" style="margin:10px 0 0" id="nlStatus" aria-live="polite"></p>
-        </div>
-      </form>
-    </div>
-  </dialog>
+  <h2 style="margin-top:50px">Proportions et symbolique</h2>
+  <div class="cols">
+    <div class="card"><h3>Proportions</h3><p>On y retrouve le rapport d'or, le nombre π, les polygones réguliers et des rapports entiers simples. Ces constructions s'obtiennent à la règle et au compas, donc aussi avec des cordes, des piquets et des planches.</p></div>
+    <div class="card"><h3>Symboles</h3><p>Triskèle, étoile à six branches, spirale, mandala, représentations du système solaire ou de l'ADN : ces motifs appartiennent à une iconographie ancienne et universelle. Leur interprétation relève de la culture, pas de la mesure.</p></div>
+    <div class="card"><h3>Précision ≠ origine</h3><p>La précision géométrique démontre un plan préalable. Elle ne dit rien sur l'identité de l'auteur : des équipes de « circlemakers » préparent leurs dessins sur plan et les tracent au cordeau en une nuit.</p></div>
+  </div>
+</section>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<!-- 04 TEMOIGNAGES -->
+<section class="page" id="p-temoignages">
+  <div class="kicker">Rubrique 04</div>
+  <h2>Témoignages et enquêtes</h2>
+  <p class="lead">Les témoignages sont au cœur du dossier. Voici comment les lire : qui parle, ce qu'il a réellement vu, et ce qui a pu être vérifié.</p>
 
-  <script>
-    // ----------------------------
-    // Données démo (à remplacer par tes vrais crop circles)
-    // Chaque fiche contient maintenant : `image` (chemin de la vignette) et `date` (date d'apparition)
-    // ----------------------------
-    const CIRCLES = [
-      {
-        id: "cc-spirale-phi",
-        title: "Spirale & proportion (type Fibonacci / φ)",
-        place: "Wiltshire, UK",
-        date: "2016-07-05",
-        year: 2016,
-        image: "assets/images/cc-spirale-phi.svg",
-        photo: "assets/photos/cc-spirale-phi.jpg",
-        tags: ["math", "geometrie", "symbolique"],
-        observation: "Spirale radiale en segments réguliers, progression d’anneaux, continuité centre→extérieur, répétitions mesurables.",
-        hypothesis: "Hypothèse d’harmonie de croissance : passage du chaos à l’ordre, invitation à reconnaître des lois du vivant.",
-        code: "Lecture codée : progression (n→n+1), passage d’échelle, “croissance consciente” (structure avant message).",
-        exercise: "Regarde la spirale 2 minutes. Inspire sur l’expansion, expire sur la contraction. Note 3 mots-clés + 1 action concrète d’alignement."
-      },
-      {
-        id: "cc-rosette-mandala",
-        title: "Rosette mandala (symétrie radiale)",
-        place: "Hampshire, UK",
-        date: "2012-08-14",
-        year: 2012,
-        image: "assets/images/cc-rosette-mandala.svg",
-        photo: "assets/photos/cc-rosette-mandala.jpg",
-        tags: ["geometrie", "symbolique", "contemplation"],
-        observation: "Symétrie radiale forte, centre marqué, pétales répétitifs, alternance plein/vide, transitions nettes.",
-        hypothesis: "Lecture mandala : intégration, recentrage, cycle. Polarités réconciliées (plein/vide) → cohérence intérieure.",
-        code: "Code : centre (intention) + répétitions (discipline) + alternance (équilibre).",
-        exercise: "Choisis un “centre” (intention). Observe chaque pétale comme une facette de ta journée. Écris 5 facettes à harmoniser."
-      },
-      {
-        id: "cc-partition-anneaux",
-        title: "Partitions d’anneaux (niveaux & seuils)",
-        place: "Dorset, UK",
-        date: "2018-06-21",
-        year: 2018,
-        image: "assets/images/cc-partition-anneaux.svg",
-        photo: "assets/photos/cc-partition-anneaux.jpg",
-        tags: ["geometrie", "symbolique"],
-        observation: "Anneaux concentriques en niveaux, ruptures type ‘portes’, segments réguliers, hiérarchie visuelle.",
-        hypothesis: "Message possible : franchir des seuils (étapes), organiser l’énergie en couches, passer du mental au global.",
-        code: "Code : niveaux (apprentissage), seuils (choix), répétition (maîtrise).",
-        exercise: "Dessine 3 anneaux : Moi / Relations / Projet. Écris 1 ajustement par anneau. Choisis ensuite une ‘porte’ (action)."
-      },
-      {
-        id: "cc-fractal-living",
-        title: "Motif fractal (autosimilarité)",
-        place: "Gloucestershire, UK",
-        date: "2020-07-11",
-        year: 2020,
-        image: "assets/images/cc-fractal-living.svg",
-        photo: "assets/photos/cc-fractal-living.jpg",
-        tags: ["math", "geometrie"],
-        observation: "Répétition d’un motif à différentes échelles, similarités locales/globales, structure ‘vivante’.",
-        hypothesis: "Lecture cosmologique : le micro reflète le macro. Ce qui est vrai dans une partie l’est dans l’ensemble.",
-        code: "Code : autosimilarité = cohérence. Un petit changement au centre se répercute au global.",
-        exercise: "Choisis un micro-changement (5 min/jour). Observe 7 jours son impact sur ton ‘macro’ (humeur, décisions, clarté)."
-      },
-      {
-        id: "cc-glyphe-sequence",
-        title: "Glyphe / séquence (structure d'information)",
-        place: "Oxfordshire, UK",
-        date: "2010-07-03",
-        year: 2010,
-        image: "assets/images/cc-glyphe-sequence.svg",
-        photo: "assets/photos/cc-glyphe-sequence.jpg",
-        tags: ["math", "symbolique"],
-        observation: "Segments alignés, motifs répétitifs, sensation de ‘séquence’. Lecture possible en unités (comme un diagramme).",
-        hypothesis: "Hypothèse : message non verbal. Priorité à la structure (format), puis au contenu (interprétation).",
-        code: "Code : unités → regroupements → pattern. Chercher les ‘paquets’ et les ruptures plutôt que des ‘phrases’.",
-        exercise: "Découpe visuellement en 5 blocs. Donne un verbe à chaque bloc (ex : ouvrir, aligner, relier…). Puis écris une phrase de synthèse."
-      },
-      {
-        id: "cc-dualite",
-        title: "Dualité & fusion (polarités)",
-        place: "Somerset, UK",
-        date: "2014-09-02",
-        year: 2014,
-        image: "assets/images/cc-dualite.svg",
-        photo: "assets/photos/cc-dualite.jpg",
-        tags: ["symbolique", "contemplation"],
-        observation: "Deux zones symétriques mais non identiques, rencontre au centre, tension puis fusion.",
-        hypothesis: "Polarités : rationnel/intuition, contrôle/laisser-faire, individu/groupe. Invitation à la synthèse.",
-        code: "Code : reconnaître les deux pôles, créer un pont, stabiliser au centre.",
-        exercise: "Écris 2 polarités qui te traversent. Note une action-pont (petite, concrète) qui les réconcilie."
-      },
-      {
-        id: "cc-it20100601-a",
-        title: "Priocca | Piemonte",
-        place: "Italy",
-        date: "2010 June 01",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/01/IT20100601_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100602-a",
-        title: "Liddington Castle | Wiltshire",
-        place: "England",
-        date: "2010 June 02",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/02/UK20100602_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100602-a",
-        title: "Fontepeschiara | Marche",
-        place: "Italy",
-        date: "2010 June 02",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/02/IT20100602_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100603-a",
-        title: "Codford St Peter | Wiltshire",
-        place: "England",
-        date: "2010 June 03",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/03/UK20100603_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100603-a",
-        title: "Santa Maria d'Adige | Veneto",
-        place: "Italy",
-        date: "2010 June 03",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/03/IT20100603_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100605-a",
-        title: "Montagnana | Veneto",
-        place: "Italy",
-        date: "2010 June 05",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/05/IT20100605_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-us20100606-a",
-        title: "Little Indian Creek | Ohio",
-        place: "Unites States",
-        date: "2010 June 06",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/06/US20100606_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100607-a",
-        title: "Stony Littleton | Somerset",
-        place: "England",
-        date: "2010 June 07",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/07/UK20100607_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-be20100608-a",
-        title: "Wamont | Vlaams Gewest",
-        place: "Belgium",
-        date: "2010 June 08",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/08/BE20100608_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100609-a",
-        title: "Fano | Marche",
-        place: "Italy",
-        date: "2010 June 09",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/09/IT20100609_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100610-a",
-        title: "Varano | Marche",
-        place: "Italy",
-        date: "2010 June 10",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/10/IT20100610_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100611-a",
-        title: "San Andrea | Emilia-Romagna",
-        place: "Italy",
-        date: "2010 June 11",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/11/IT20100611_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100612-a",
-        title: "Walbury Hill | Berkshire",
-        place: "England",
-        date: "2010 June 12",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/12/UK20100612_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-de20100612-a",
-        title: "Meensen | NIedersachsen",
-        place: "Germany",
-        date: "2010 June 12",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/12/DE20100612_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100613-a",
-        title: "Poirino | Piemonte",
-        place: "Italy",
-        date: "2010 June 13",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/13/IT20100613_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100614-a",
-        title: "Collesalvetti | Toscana",
-        place: "Italy",
-        date: "2010 June 14",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/14/IT20100614_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-be20100615-a",
-        title: "Lamine | Wallonie",
-        place: "Belgium",
-        date: "2010 June 15",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/15/BE20100615_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100616-a",
-        title: "Chirton Bottom | Wiltshire",
-        place: "England",
-        date: "2010 June 16",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/16/UK20100616_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-ru20100616-a",
-        title: "Krasnodar | Krasnodar",
-        place: "Russia",
-        date: "2010 June 16",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/16/RU20100616_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100620-a",
-        title: "Umbertide | Umbria",
-        place: "Italy",
-        date: "2010 June 20",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/20/IT20100620_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100621-a",
-        title: "Oare | Wiltshire",
-        place: "England",
-        date: "2010 June 21",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/21/UK20100621_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100622-a",
-        title: "Hawton | Nottinghamshire",
-        place: "England",
-        date: "2010 June 22",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/22/UK20100622_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100623-a",
-        title: "Savernake Forest | Wiltshire",
-        place: "England",
-        date: "2010 June 23",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/23/UK20100623_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100624-a",
-        title: "Campi Bisenzio | Toscana",
-        place: "Italy",
-        date: "2010 June 24",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/24/IT20100624_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100625-a",
-        title: "Mere | Wiltshire",
-        place: "England",
-        date: "2010 June 25",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/25/UK20100625_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-uk20100625-b",
-        title: "Ufton | Warwickshire",
-        place: "England",
-        date: "2010 June 25",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/25/UK20100625_B_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-us20100625-a",
-        title: "Greenfield | Ohio",
-        place: "United States",
-        date: "2010 June 25",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/25/US20100625_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-nl20100626-a",
-        title: "Etten-Leur | Noord-Brabant",
-        place: "The Netherlands",
-        date: "2010 June 26",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/26/NL20100626_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100626-a",
-        title: "Vistarino | Lombardia",
-        place: "Italy",
-        date: "2010 June 26",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/26/IT20100626_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-de20100627-a",
-        title: "Berlepsch-Ellerode | Hessen",
-        place: "Germany",
-        date: "2010 June 27",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/27/DE20100627_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-hr20100628-a",
-        title: "Sveti Martin | Istarska",
-        place: "Croatia",
-        date: "2010 June 28",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/28/HR20100628_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-cz20100628-a",
-        title: "Libouchec | Ustecky kraj",
-        place: "Czech Republic",
-        date: "2010 June 28",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/28/CZ20100628_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100628-a",
-        title: "Albeirate | Lombardia",
-        place: "Italy",
-        date: "2010 June 29",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/28/IT20100628_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-si20100628-a",
-        title: "unknown",
-        place: "Slovenia",
-        date: "2010 June 28",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/28/SI20100628_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-de20100629-a",
-        title: "Kaldauen | Nordrhein-Westfalen",
-        place: "Germany",
-        date: "2010 June 29",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/29/DE20100629_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100629-a",
-        title: "Merlana | Friuli-Venezia Giulia",
-        place: "Italy",
-        date: "2010 June 29",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/29/IT20100629_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100629-b",
-        title: "Spirano | Lombardia",
-        place: "Italy",
-        date: "2010 June 29",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/29/IT20100629_B_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100629-c",
-        title: "Bellocchi | Marche",
-        place: "Italy",
-        date: "2010 June 29",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/29/IT20100629_C_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-de20100630-a",
-        title: "Gross Schneen | Niedersachsen",
-        place: "Germany",
-        date: "2010 June 30",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/30/DE20100630_A_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-de20100630-b",
-        title: "Gross Schneen | Niedersachsen",
-        place: "Germany",
-        date: "2010 June 30",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/30/DE20100630_B_G.jpg",
-        tags: []
-      },
-      {
-        id: "cc-it20100630-a",
-        title: "Montacuto | Piemonte",
-        place: "Italy",
-        date: "2010 June 30",
-        year: 2010,
-        photo: "https://www.cropcirclecenter.com/ccdata/2010/06/30/IT20100630_A_G.jpg",
-        tags: []
-      }
-    ];
+  <details open><summary>Les fermiers : « Le champ était intact la veille »</summary>
+    <p>Les exploitants découvrent la formation le matin. Ils attestent de l'état du champ la veille, mais pas de ce qui s'est passé la nuit. Leur témoignage est précieux pour la <i>chronologie</i> : il ne dit rien de l'<i>auteur</i>. Certains font payer l'entrée, comme en 1996 près de Stonehenge, où la formation aurait rapporté environ 30 000 livres en quatre semaines.</p></details>
+  <details><summary>Les pilotes : le Julia Set de 1996</summary>
+    <p>Selon un récit très répandu, un pilote aurait survolé le champ sans rien voir, puis un autre, environ 45 minutes plus tard, aurait observé la formation achevée. Si cela était exact, il serait difficile pour des humains de la tracer en si peu de temps. Mais ce récit repose sur des témoignages rapportés dans des sources de seconde main et reste contesté ; des sceptiques attribuent la formation à des « circlemakers ».</p>
+    <p><span class="tag t-deb">Débattu</span></p></details>
+  <details><summary>Les auteurs : Doug et Dave, puis les circlemakers</summary>
+    <p>En 1991, Bower et Chorley montrent à un journaliste (Graham Brough, du <i>Today</i>) comment ils procèdent. Les « experts » qui jugeaient la chose impossible reconnaissent que des humains peuvent fabriquer certains motifs. D'autres, comme Rob Irving, expliquent avoir pris le relais avec des équipes organisées. Ces aveux n'ont pas convaincu tous les passionnés, qui répondent que seule une partie des cercles est concernée.</p>
+    <p><span class="tag t-ok">Établi pour une grande partie des cas</span></p></details>
+  <details><summary>L'expérience du lycée de Blaesheim (France)</summary>
+    <p>Une enseignante de mathématiques a emmené soixante élèves du Gymnase Jean Sturm (Strasbourg) dans un champ du Bas-Rhin pour réaliser une formation avec des planches. L'image est devenue virale ; des visiteurs sont venus de Suisse et d'Allemagne, persuadés d'une origine extraterrestre. L'enseignante voulait développer l'esprit critique de ses élèves. Les passionnés avaient noté la mauvaise qualité de certains bords, ce qui montre aussi que l'observation de détails peut aider à distinguer des réalisations.</p></details>
+  <details><summary>2006 et 2019 : les vagues françaises</summary>
+    <p>En 2006, une formation d'Amilly (Loiret) s'inspirait du film <i>Signs</i>, diffusé à la télévision quelques jours plus tôt. En juin 2019, plusieurs formations apparaissent en France en quelques semaines : Menetou-Salon (14 juin), Condé-sur-Vire (crescents et cercles), Saint-Jean-de-Bassel (motif en nid d'abeille)… Ces séries coïncident souvent avec l'actualité médiatique, ce qui renforce l'hypothèse d'une inspiration humaine.</p></details>
 
-    // ----------------------------
-    // État + utilitaires
-    // ----------------------------
-    const state = {
-      filter: "all",
-      query: ""
-    };
+  <h2 style="margin-top:44px">Grille d'évaluation d'un témoignage</h2>
+  <table>
+    <tr><th>Question</th><th>Pourquoi c'est important</th></tr>
+    <tr><td>Le témoin a-t-il vu l'événement ou rapporte-t-il ce qu'on lui a dit ?</td><td>Un récit de seconde main se déforme à chaque transmission.</td></tr>
+    <tr><td>Existe-t-il des documents datés (photos, relevés, articles) ?</td><td>Seule la trace écrite ou visuelle permet de vérifier l'heure et le lieu.</td></tr>
+    <tr><td>Le témoin avait-il un intérêt (visites payantes, livre, notoriété) ?</td><td>L'intérêt n'invalide pas un récit, mais impose de chercher des confirmations.</td></tr>
+    <tr><td>Y a-t-il des témoignages indépendants et concordants ?</td><td>Plusieurs observateurs sans lien entre eux renforcent nettement le récit.</td></tr>
+    <tr><td>Des explications ordinaires ont-elles été examinées ?</td><td>On n'invoque l'inexpliqué qu'après avoir écarté le banal.</td></tr>
+  </table>
+</section>
 
-    // storage for user-added circles (saved as JSON in localStorage)
-    let USER_CIRCLES = [];
-    try{ USER_CIRCLES = JSON.parse(localStorage.getItem('userCircles') || '[]') || []; }catch(e){ USER_CIRCLES = []; }
-    function saveUserCircles(){ localStorage.setItem('userCircles', JSON.stringify(USER_CIRCLES)); }
-    function allCircles(){ return [...USER_CIRCLES, ...CIRCLES]; }
+<!-- 05 ORIGINES -->
+<section class="page" id="p-origines">
+  <div class="kicker">Rubrique 05</div>
+  <h2>Les origines possibles</h2>
+  <p class="lead">Trois familles d'hypothèses, avec pour chacune ce qui la soutient, ce qui la limite et son état de preuve.</p>
+  <div class="tabs" id="origTabs">
+    <button class="chip on" data-t="humaines">Humaines</button>
+    <button class="chip" data-t="naturelles">Naturelles</button>
+    <button class="chip" data-t="autres">Non conventionnelles</button>
+  </div>
 
-    const $ = (sel, root=document) => root.querySelector(sel);
-    const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+  <div class="tabpanel on" id="t-humaines">
+    <h3>Des mains humaines <span class="tag t-ok">Établi</span></h3>
+    <p>C'est l'explication retenue par la science : aucune preuve ne soutient les autres, et toutes les formations observées sont compatibles avec une action humaine.</p>
+    <ul style="margin-left:1.2rem;color:#d6e2e0">
+      <li><b>1991 :</b> Doug et Dave démontrent leur technique (planche, corde, casquette à fil de visée).</li>
+      <li><b>1991 :</b> les Wessex Skeptics réalisent un faux circle qui trompe Terence Meaden et d'autres experts.</li>
+      <li><b>1998 :</b> la BBC commande une formation près de Milk Hill pour tester les experts.</li>
+      <li><b>2000 :</b> premier procès pour une formation d'origine humaine, selon la presse spécialisée.</li>
+      <li>Des collectifs d'artistes (circlemakers) créent des formations sur commande, pour la publicité ou l'art.</li>
+    </ul>
+    <div class="callout warn"><b>Limite.</b> Prouver que <i>certaines</i> formations sont humaines ne prouve pas que <i>toutes</i> le sont. C'est l'argument central des défenseurs d'une origine inexpliquée, auquel les sceptiques répondent que l'on n'a jamais exhibé une formation dont l'origine humaine serait exclue.</div>
+  </div>
 
-    function normalize(s){
-      return (s || "")
-        .toString()
-        .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-        .toLowerCase();
-    }
+  <div class="tabpanel" id="t-naturelles">
+    <h3>Phénomènes naturels <span class="tag t-no">Non démontré pour les formes complexes</span></h3>
+    <ul style="margin-left:1.2rem;color:#d6e2e0">
+      <li><b>Vent et tourbillons :</b> déjà évoqués en 1686 par Plot et en 1880 par John Rand Capron, après des orages.</li>
+      <li><b>Vortex de plasma (Meaden, 1980) :</b> un tourbillon d'air ionisé, stabilisé par les collines, tracerait des cercles simples. Cette théorie ne repose que sur peu de publications indépendantes et n'explique pas les motifs complexes.</li>
+      <li><b>Effet de verse :</b> les céréales peuvent se coucher naturellement sous le vent ou la pluie, mais sans géométrie nette.</li>
+    </ul>
+    <p>Meaden lui-même admettait qu'une partie des formations étaient des canulars. Après 1991, les motifs sont devenus trop élaborés pour des tourbillons.</p>
+  </div>
 
-    function matches(circle){
-      const q = normalize(state.query);
-      const tags = circle.tags || [];
-      const inFilter = state.filter === "all" || tags.includes(state.filter);
-      if(!q) return inFilter;
+  <div class="tabpanel" id="t-autres">
+    <h3>Hypothèses non conventionnelles <span class="tag t-no">Non démontré</span></h3>
+    <ul style="margin-left:1.2rem;color:#d6e2e0">
+      <li><b>Origine extraterrestre :</b> la formation de Chilbolton (2001) ressemblerait à une « réponse » au message d'Arecibo émis en 1974. Mais ce message n'a pas encore atteint de destination, et il est facile pour des humains de le reproduire avec des modifications.</li>
+      <li><b>« Boules de lumière » :</b> Levengood et Haselhoff ont avancé que des sphères d'énergie chauffaient les plantes. Cette interprétation est critiquée (voir <a href="#analyses">Analyses scientifiques</a>).</li>
+      <li><b>Conscience ou « Terre vivante » :</b> des auteurs y voient des messages de la planète ou une interaction avec l'attente des humains. Cela relève de la croyance plutôt que de la mesure.</li>
+    </ul>
+    <p>Ces hypothèses sont légitimes comme sujets d'étude, mais aucune ne dispose aujourd'hui d'une preuve reproductible.</p>
+    <div class="gal" data-slot="origines-autres"></div>
+  </div>
+</section>
 
-      const blob = normalize([
-        circle.title, circle.place, circle.year, tags.join(" "),
-        circle.observation, circle.hypothesis, circle.code
-      ].join(" "));
-      return inFilter && blob.includes(q);
-    }
+<!-- 06 ANALYSES -->
+<section class="page" id="p-analyses">
+  <div class="kicker">Rubrique 06</div>
+  <h2>Analyses scientifiques</h2>
+  <p class="lead">Sols, végétaux, mesures : ce que les études ont affirmé, comment elles ont été contestées et ce qu'il faudrait pour trancher.</p>
 
-    function renderCards(){
-      const root = $("#cards");
-      const items = allCircles().filter(matches);
+  <div class="cols">
+    <div class="card"><h3>Végétaux</h3><p>Le biophysicien W. C. Levengood (équipe « BLT ») a publié dès 1994 des observations sur des tiges de formations : allongement des nœuds, cavités d'expulsion, graines altérées.</p></div>
+    <div class="card"><h3>Sols et mesures</h3><p>Des analyses de sol et de rayonnement ont été revendiquées, mais le plus souvent par des laboratoires privés, avec des résultats peu publiés dans des revues à comité de lecture.</p></div>
+    <div class="card"><h3>Expérimentations</h3><p>Des équipes ont reproduit des formations devant des experts (1991, 1998). Ces expériences montrent ce que des humains savent faire, mais pas ce qu'ils ont fait partout.</p></div>
+  </div>
 
-      root.innerHTML = items.map(c => {
-        const tags = (c.tags || []).map(t => `<span class="tag">${tagLabel(t)}</span>`).join("");
-        const metaDate = c.date ? c.date : c.year;
-        const photoSrc = c.photo || c.image;
-        const fallback = (c.photo && c.image) ? ` onerror="this.onerror=null;this.src='${escapeHtml(c.image)}'"` : "";
-        const img = photoSrc ? `<div class="thumb-wrap"><img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(c.title)}" class="thumb" loading="lazy"${fallback}/></div>` : "";
-        return `
-          <article class="cc glow" role="button" tabindex="0" data-id="${c.id}" aria-label="Ouvrir l'analyse : ${escapeHtml(c.title)}">
-            ${img}
-            <div class="top">
-              <h3>${escapeHtml(c.title)}</h3>
-              <span class="badge">${escapeHtml(c.year)}</span>
-            </div>
-            <div class="meta">${escapeHtml(c.place)} • ${escapeHtml(metaDate)}</div>
-            <div class="tagrow">${tags}</div>
-          </article>
-        `;
-      }).join("");
+  <h2 style="margin-top:44px">Les « anomalies » et leurs explications</h2>
+  <table>
+    <tr><th>Anomalie revendiquée</th><th>Explication proposée</th><th>Statut</th></tr>
+    <tr><td>Nœuds de tiges allongés, plus marqués près du centre (Levengood 1994–1999 ; Haselhoff 2001)</td><td>Selon Haselhoff, un modèle de « boule de lumière » s'ajuste aux données. Critique : des tiges couchées se redressent en allongeant leurs nœuds, et on retrouve cet effet dans des cultures versées par le vent.</td><td><span class="tag t-deb">Débattu</span></td></tr>
+    <tr><td>Cavités d'expulsion dans les nœuds</td><td>Interprétées comme preuves de chaleur interne ; des images citées comme preuves se révèlent parfois être de simples tiges desséchées.</td><td><span class="tag t-deb">Débattu</span></td></tr>
+    <tr><td>Formation « en une heure » (Julia Set, 1996)</td><td>Reposerait sur des témoignages difficiles à vérifier ; des circlemakers disent savoir tracer de tels dessins en une nuit.</td><td><span class="tag t-deb">Débattu</span></td></tr>
+    <tr><td>Messages codés (Chilbolton, 2001)</td><td>Une copie modifiée d'Arecibo est une preuve de connaissance du message, pas de l'identité de l'auteur.</td><td><span class="tag t-no">Non démontré</span></td></tr>
+  </table>
 
-      if(items.length === 0){
-        root.innerHTML = `
-          <div class="card pad" style="grid-column: 1 / -1;">
-            <b>Aucun résultat</b>
-            <p class="muted" style="margin:6px 0 0;">Essaie un autre mot-clé ou repasse le filtre sur “Tous”.</p>
-          </div>`;
-      }
-    }
+  <div class="callout"><b>La controverse Haselhoff.</b> En 2001, Eltjo Haselhoff a publié une analyse des données de Levengood et Talbott concluant à un effet compatible avec une « boule de lumière ». Un article critique (Grassi, Cocheo, Russo) a paru dans le <i>Journal of Scientific Exploration</i>, auquel Haselhoff a répondu en 2007. La discussion reste ouverte dans ce cadre étroit, sans réplication indépendante en double aveugle.</div>
 
-    function tagLabel(tag){
-      const map = {
-        geometrie: "Géométrie",
-        math: "Math",
-        symbolique: "Symbolique",
-        contemplation: "Contemplation"
-      };
-      return map[tag] || tag;
-    }
+  <h3 style="margin-top:30px">Ce qui permettrait de trancher</h3>
+  <ul style="margin-left:1.2rem;color:#d6e2e0">
+    <li>Prélever des échantillons <b>sur des formations d'origine connue</b> (réalisées par des circlemakers) et sur des formations « inexpliquées », sans savoir lesquelles sont lesquelles.</li>
+    <li>Publier protocoles et données brutes, pour permettre la réplication par d'autres laboratoires.</li>
+    <li>Comparer avec les cultures versées naturellement, point de comparaison indispensable.</li>
+  </ul>
+</section>
 
-    function escapeHtml(s){
-      return (s ?? "").toString().replace(/[&<>"']/g, m => ({
-        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
-      }[m]));
-    }
+<!-- 07 HYPNOSE -->
+<section class="page" id="p-hypnose">
+  <div class="kicker">Rubrique 07</div>
+  <h2>Hypnose et expériences</h2>
+  <p class="lead">Cette rubrique présentera les témoignages issus de l'émission, avec un cadre pour les situer et les évaluer.</p>
 
-    // ----------------------------
-    // Modal fiche
-    // ----------------------------
-    const modal = $("#modal");
-    function openCircle(id){
-      const c = allCircles().find(x => x.id === id);
-      if(!c) return;
+  <div class="placeholder">
+    <h3>Fiche de l'émission — à compléter</h3>
+    <dl>
+      <dt>Titre de l'émission</dt><dd>[à renseigner]</dd>
+      <dt>Chaîne / plateforme et date de diffusion</dt><dd>[à renseigner]</dd>
+      <dt>Témoins et séances d'hypnose présentés</dt><dd>[à renseigner : nom ou pseudonyme, lieu, contexte]</dd>
+      <dt>Résumé de chaque témoignage</dt><dd>[à renseigner]</dd>
+      <dt>Extraits et références</dt><dd>[à renseigner : liens officiels, durée, minutage]</dd>
+    </dl>
+  </div>
 
-      $("#mTitle").textContent = c.title;
-      $("#mMeta").textContent = `${c.place} • ${c.date || c.year}`;
-      $("#mObs").textContent = c.observation || "Observation a completer.";
-      $("#mHyp").textContent = c.hypothesis || "Hypothese a completer.";
-      $("#mCode").textContent = c.code || "Lecture codee a completer.";
-      $("#mEx").textContent = c.exercise || "Exercice a completer.";
+  <h2 style="margin-top:44px">Comment lire un témoignage sous hypnose</h2>
+  <div class="cols">
+    <div class="card"><h3>Ce que l'hypnose fait</h3><p>Elle peut favoriser la détente, la concentration et l'évocation d'images. Pour beaucoup de témoins, l'expérience est vécue comme très réelle.</p></div>
+    <div class="card"><h3>Ce qu'elle ne garantit pas</h3><p>Les recherches sur la mémoire montrent que l'hypnose peut accroître la confiance dans un souvenir sans en améliorer l'exactitude, et qu'elle peut faire émerger des souvenirs reconstruits ou influencés par les questions posées. Un récit sous hypnose est donc un <i>récit sincère</i>, pas une preuve.</p></div>
+    <div class="card"><h3>Ce qui renforce un témoignage</h3><p>Des éléments vérifiables hors hypnose : dates, lieux, traces matérielles, témoins indépendants, déclarations faites <i>avant</i> la séance.</p></div>
+  </div>
+</section>
 
-      const tags = (c.tags||[]).map(t => `<span class="tag">${tagLabel(t)}</span>`).join("");
-      $("#mTags").innerHTML = tags;
+<!-- 08 ARCHIVES -->
+<section class="page" id="p-archives">
+  <div class="kicker">Rubrique 08</div>
+  <h2>Archives</h2>
+  <p class="lead">Chronologie des apparitions et des événements marquants, filtrable par thème, puis liste de documentation.</p>
+  <div class="tabs" id="arcFilter">
+    <button class="chip on" data-f="all">Tout</button>
+    <button class="chip" data-f="histoire">Histoire</button>
+    <button class="chip" data-f="formation">Formations</button>
+    <button class="chip" data-f="science">Science</button>
+    <button class="chip" data-f="controverse">Controverses</button>
+    <button class="chip" data-f="france">France</button>
+  </div>
+  <table id="arcTable"><thead><tr><th style="width:110px">Date</th><th>Événement</th><th style="width:130px">Thème</th></tr></thead><tbody></tbody></table>
 
-      // modal photo
-      const mImg = $("#mImage");
-      const mWrap = $("#mPhotoWrap");
-      if(mImg && mWrap){
-        const photoSrc = c.photo || c.image;
-        if(photoSrc){
-          mImg.onerror = null;
-          if(c.photo && c.image && c.photo !== c.image){
-            mImg.onerror = ()=>{ mImg.onerror = null; mImg.src = c.image; };
-          }
-          mImg.src = photoSrc;
-          mImg.alt = c.title || '';
-          mWrap.style.display = '';
-        } else {
-          mImg.src = '';
-          mImg.alt = '';
-          mWrap.style.display = 'none';
-        }
-      }
+  <h2 style="margin-top:50px">Documentation</h2>
+  <div class="cols">
+    <div class="card src"><h3>Références générales</h3>
+      <a href="https://en.wikipedia.org/wiki/Crop_circle">Crop circle — Wikipédia</a>
+      <a href="https://www.britannica.com/art/crop-circle">Crop circle — Britannica</a>
+      <a href="https://www.livescience.com/26540-crop-circles.html">Crop circles : mythes, théories et histoire — Live Science</a>
+      <a href="https://www.smithsonianmag.com/history/crop-circles-the-art-of-the-hoax-2524283/">Crop circles : l'art du canular — Smithsonian</a></div>
+    <div class="card src"><h3>Histoire ancienne</h3>
+      <a href="https://publicdomainreview.org/collection/the-mowing-devil/">The Mowing-Devil (1678) — Public Domain Review</a>
+      <a href="https://en.wikipedia.org/wiki/Mowing-Devil">Mowing-Devil — Wikipédia</a></div>
+    <div class="card src"><h3>Science et débats</h3>
+      <a href="https://physicsworld.com/a/coming-soon-to-a-field-near-you/">Les crop circles vus par la physique — Physics World</a>
+      <a href="https://www.skeptic.org.uk/2023/11/the-arecibo-reply-how-we-know-aliens-arent-calling-us-through-crop-circles/">The Arecibo Reply — Skeptic</a>
+      <a href="https://journalofscientificexploration.org/index.php/jse/article/view/701/503">Haselhoff et al. — Journal of Scientific Exploration</a></div>
+    <div class="card src"><h3>En France</h3>
+      <a href="https://www.connexionfrance.com/news/alien-crop-circles-were-french-school-project/427298">Un projet scolaire à Blaesheim — Connexion</a>
+      <a href="https://ufologie.patrickgross.org/htm/cropfrance2006.htm">Crop circles en France en 2006</a></div>
+  </div>
+</section>
 
-      if(typeof modal.showModal === "function") modal.showModal();
-      else alert("Votre navigateur ne supporte pas <dialog>. Mettez à jour Chrome/Edge/Firefox.");
+</main>
 
-      // show location on Leaflet map if available (defer a bit to ensure dialog is visible)
-      setTimeout(()=>{
-        if(typeof L !== 'undefined'){
-          try{
-            if(!window.modalMap){
-              window.modalMap = L.map('mMap', { attributionControl: false }).setView([0,0],2);
-              L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{ maxZoom:19 }).addTo(window.modalMap);
-            }
-            const lat = parseFloat(c.lat || c.latitude || (c.latlng && c.latlng[0]));
-            const lng = parseFloat(c.lng || c.longitude || (c.latlng && c.latlng[1]));
-            if(!isNaN(lat) && !isNaN(lng)){
-              window.modalMap.setView([lat,lng], 10);
-              if(window.modalMarker) window.modalMarker.setLatLng([lat,lng]);
-              else window.modalMarker = L.marker([lat,lng]).addTo(window.modalMap);
-            } else {
-              window.modalMap.setView([0,0],2);
-              if(window.modalMarker){ window.modalMap.removeLayer(window.modalMarker); window.modalMarker = null; }
-            }
-          }catch(e){/* ignore map errors */}
-        }
-      }, 60);
-    }
+<div id="lb" role="dialog" aria-label="Image agrandie"><img alt=""><p></p></div>
+<footer><div class="wrap">
+  <div>© Cercles dans les blés — dossier d'information indépendant.<br>Les formations présentées en schémas sont des reconstitutions stylisées.</div>
+  <div>Sceptique ou passionné, vous êtes au bon endroit : ici, chaque affirmation indique son état de preuve.</div>
+</div></footer>
 
-    function closeModal(dlg){
-      if(dlg && dlg.open) dlg.close();
-    }
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const GOLD='#f5b82e', GREEN='#38d9a9';
+function circ(cx,cy,r,stroke,fill,sw){return `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r.toFixed(2)}" fill="${fill||'none'}" stroke="${stroke||GOLD}" stroke-width="${sw||1}"/>`}
 
-    // ----------------------------
-    // Navigation active on scroll
-    // ----------------------------
-    const sections = ["accueil","methode","bibliotheque","apprendre","a-propos"].map(id => $("#"+id));
-    const navLinks = $$("#navLinks a");
+/* ---------- Router ---------- */
+const pages=['accueil','crop-circles','formations','geometrie','temoignages','origines','analyses','hypnose','archives'];
+function route(){
+  let h=(location.hash||'#accueil').slice(1);
+  if(!pages.includes(h)) h='accueil';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
+  $$('#menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  window.scrollTo(0,0);
+  if(h==='geometrie') drawAll();
+}
+window.addEventListener('hashchange',route);
 
-    function setActiveNav(hash){
-      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === hash));
-    }
+/* ---------- Hero ---------- */
+(function(){
+  let s='';
+  s+=circ(0,0,92,GOLD,'none',1.2)+circ(0,0,68,GOLD,'none',.8)+circ(0,0,20,GOLD,'none',1.2);
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;
+    s+=circ(Math.cos(a)*44,Math.sin(a)*44,20,GOLD,'none',1);
+    s+=circ(Math.cos(a)*80,Math.sin(a)*80,8,GREEN,'rgba(56,217,169,.15)',1);
+    s+=`<line x1="${Math.cos(a)*20}" y1="${Math.sin(a)*20}" x2="${Math.cos(a)*68}" y2="${Math.sin(a)*68}" stroke="${GOLD}" stroke-width=".6" opacity=".6"/>`;}
+  $('#heroArt').innerHTML=`<g>${s}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="180s" repeatCount="indefinite"/></g>`;
+})();
 
-    const io = new IntersectionObserver((entries)=>{
-      const visible = entries
-        .filter(e => e.isIntersecting)
-        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if(!visible) return;
-      const id = visible.target.id;
-      setActiveNav("#"+id);
-      history.replaceState(null, "", "#"+id);
-    }, {threshold:[0.2, 0.35, 0.5, 0.65]});
+/* ---------- Grandes formations ---------- */
+function svgSpiralJulia(){let s='';for(let i=0;i<46;i++){const t=i*.52,r=8+i*1.9,rad=Math.max(2,13-i*.26);s+=circ(Math.cos(t)*r,Math.sin(t)*r,rad,GOLD,'rgba(245,184,46,.1)',1.1);}return s}
+function svgMilk(){let s='';for(let a=0;a<6;a++)for(let i=1;i<=24;i++){const t=a*Math.PI/3+i*.11,r=6+i*3.7,rad=1.4+i*.26;s+=circ(Math.cos(t)*r,Math.sin(t)*r,rad*.8,GOLD,'rgba(245,184,46,.08)',.8);}return s+circ(0,0,5,GOLD,'rgba(245,184,46,.3)',1)}
+function svgChil(){let s='';for(let y=0;y<9;y++)for(let x=0;x<11;x++){if(((x*7+y*13+x*y)%5)<2)s+=`<rect x="${-90+x*8}" y="${-36+y*8}" width="6" height="6" fill="${GOLD}" opacity=".85"/>`;}
+  s+=circ(46,0,34,GOLD,'none',1.2)+circ(34,-10,4,GOLD,'rgba(245,184,46,.5)',1)+circ(58,-10,4,GOLD,'rgba(245,184,46,.5)',1)+`<path d="M32 14 Q46 28 60 14" fill="none" stroke="${GOLD}" stroke-width="1.2"/>`;return s}
+function kochPts(n,R){let p=[0,1,2].map(i=>{const a=-Math.PI/2+i*2*Math.PI/3;return[Math.cos(a)*R,Math.sin(a)*R]});
+  for(let k=0;k<n;k++){const q=[];for(let i=0;i<p.length;i++){const A=p[i],B=p[(i+1)%p.length];const dx=(B[0]-A[0])/3,dy=(B[1]-A[1])/3;
+    const P1=[A[0]+dx,A[1]+dy],P3=[A[0]+2*dx,A[1]+2*dy];
+    const c=Math.cos(-Math.PI/3),s=Math.sin(-Math.PI/3);const P2=[P1[0]+dx*c-dy*s,P1[1]+dx*s+dy*c];
+    q.push(A,P1,P2,P3);}p=q;}return p}
+function svgKoch(n,R){const p=kochPts(n,R||80);return `<polygon points="${p.map(a=>a[0].toFixed(1)+','+a[1].toFixed(1)).join(' ')}" fill="rgba(245,184,46,.12)" stroke="${GOLD}" stroke-width="1"/>`}
+function svgWeb(){let s='';for(let r=15;r<=85;r+=14)s+=circ(0,0,r,GOLD,'none',1);for(let i=0;i<16;i++){const a=i*Math.PI/8;s+=`<line x1="0" y1="0" x2="${Math.cos(a)*85}" y2="${Math.sin(a)*85}" stroke="${GOLD}" stroke-width=".6" opacity=".7"/>`;}return s}
+function svgHoney(){let s='';const r=14;for(let q=-3;q<=3;q++)for(let w=-3;w<=3;w++){const x=r*1.75*(q+w/2),y=r*1.5*w;if(Math.hypot(x,y)>80)continue;
+  let pts='';for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;pts+=(x+Math.cos(a)*r).toFixed(1)+','+(y+Math.sin(a)*r).toFixed(1)+' ';}
+  s+=`<polygon points="${pts}" fill="none" stroke="${GOLD}" stroke-width="1"/>`;}return s}
 
-    sections.forEach(s => s && io.observe(s));
+const formations=[
+ {t:'Le Julia Set',m:'Stonehenge, Wiltshire — 7 juillet 1996',art:svgSpiralJulia,tag:['t-deb','Origine débattue'],
+  l:['Spirale d\'environ 151 cercles, longue de 915 pieds (≈ 280 m), inspirée de la fractale de Julia.','Apparue en face de Stonehenge, le long d\'une route très fréquentée, selon des témoignages en plein jour.','Les défenseurs de l\'origine inexpliquée y voient la preuve d\'une intelligence ; des sceptiques l\'attribuent aux circlemakers.','Le fermier a perçu environ 30 000 £ de droits d\'entrée en quatre semaines.']},
+ {t:'Le Triple Julia',m:'Windmill Hill, Wiltshire — fin juillet 1996',art:()=>svgSpiralJulia().replace(/rgba\(245,184,46,.1\)/g,'rgba(56,217,169,.12)'),tag:['t-info','Documentée'],
+  l:['Une formation encore plus grande suit quelques semaines après celle de Stonehenge.','Elle confirme l\'escalade des fractales durant l\'été 1996.']},
+ {t:'La toile d\'araignée',m:'Avebury, Wiltshire — 1994',art:svgWeb,tag:['t-info','Documentée'],
+  l:['Anneaux concentriques et rayons réguliers, près d\'un site mégalithique.','Illustre le lien fréquent entre les formations et les monuments anciens du Wiltshire.']},
+ {t:'Le flocon de Koch',m:'Silbury Hill, Wiltshire — 1997',art:()=>svgKoch(3,78),tag:['t-info','Documentée'],
+  l:['Reproduction de la courbe fractale de Koch.','Elle demande un plan précis et un long travail de tracé, mais reste à la portée d\'équipes entraînées.']},
+ {t:'La galaxie de Milk Hill',m:'Alton Barnes, Wiltshire — 12-13 août 2001',art:svgMilk,tag:['t-deb','Origine débattue'],
+  l:['409 cercles en six bras spiralés, sur 240 m environ (les sources donnent de 780 à 900 pieds).','Découverte par un pilote le matin après une nuit de pluie et de brouillard : c\'est la plus grande formation géométrique connue.','Les circlemakers affirment pouvoir produire de telles figures ; les défenseurs d\'une autre origine contestent la durée nécessaire.']},
+ {t:'Le visage et la « réponse d\'Arecibo »',m:'Chilbolton, Hampshire — août 2001',art:svgChil,tag:['t-no','Message non démontré'],
+  l:['Un visage stylisé, puis un rectangle de points ressemblant au message radio envoyé en 1974 depuis Arecibo.','Apparues près du radiotélescope de Chilbolton, avec des différences par rapport au message d\'origine.','Montre une connaissance du message d\'Arecibo, mais rien sur l\'identité de ses auteurs.']},
+ {t:'Le nid d\'abeille',m:'Saint-Jean-de-Bassel, Moselle — juin 2019',art:svgHoney,tag:['t-info','Vague française'],
+  l:['Une des six formations signalées en France en quelques semaines.','Illustre l\'extension du phénomène hors d\'Angleterre.']}
+];
+$('#formList').innerHTML=formations.map(f=>`
+ <article class="formation">
+  <svg viewBox="-100 -100 200 200" aria-hidden="true">${f.art()}</svg>
+  <div><h3>${f.t} <span class="tag ${f.tag[0]}">${f.tag[1]}</span></h3>
+   <div class="meta">${f.m}</div>
+   <ul>${f.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ </article>`).join('');
 
-    // ----------------------------
-    // Events
-    // ----------------------------
-    document.addEventListener("click", (e)=>{
-      const card = e.target.closest(".cc");
-      if(card) openCircle(card.dataset.id);
-    });
-    document.addEventListener("keydown", (e)=>{
-      // ouvrir via clavier
-      const card = document.activeElement?.classList?.contains("cc") ? document.activeElement : null;
-      if(card && (e.key === "Enter" || e.key === " ")){
-        e.preventDefault();
-        openCircle(card.dataset.id);
-      }
-      // focus search Ctrl/
-      if((e.ctrlKey || e.metaKey) && e.key === "/"){
-        e.preventDefault();
-        $("#search").focus();
-      }
-      // Esc modals
-      if(e.key === "Escape"){
-        closeModal($("#modal"));
-        closeModal($("#manifest"));
-        closeModal($("#newsletter"));
-      }
-    });
+/* ---------- Laboratoire géométrique ---------- */
+function drawPhy(){
+  const n=+$('#phyN').value,a=+$('#phyA').value*Math.PI/180;let s='';
+  for(let i=1;i<=n;i++){const r=Math.sqrt(i)*4.6,t=i*a,rad=1.2+i/n*3.6;s+=circ(Math.cos(t)*r,Math.sin(t)*r,rad,GOLD,'rgba(245,184,46,.18)',.7);}
+  $('#phySvg').innerHTML=s;$('#phyNv').textContent=n;$('#phyAv').textContent=(+$('#phyA').value).toFixed(1)+'°';
+}
+function drawJulia(){
+  const cr=+$('#jr').value,ci=+$('#ji').value,cv=$('#julia'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const img=ctx.createImageData(W,H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let zr=(x/W-.5)*3.2,zi=(y/H-.5)*3.2,k=0;
+    while(k<60&&zr*zr+zi*zi<4){const t=zr*zr-zi*zi+cr;zi=2*zr*zi+ci;zr=t;k++;}
+    const o=(y*W+x)*4,v=k===60?0:k/60;
+    img.data[o]=k===60?6:Math.round(245*Math.min(1,v*2));img.data[o+1]=k===60?16:Math.round(184*v);img.data[o+2]=k===60?26:Math.round(46*v*.7+90*v);img.data[o+3]=255;}
+  ctx.putImageData(img,0,0);$('#jrv').textContent=cr.toFixed(2);$('#jiv').textContent=ci.toFixed(2);
+}
+function drawKoch(){const n=+$('#kochN').value;$('#kochSvg').innerHTML=svgKoch(n,86);$('#kochNv').textContent=n;$('#kochSides').textContent=3*Math.pow(4,n);}
+function drawRos(){
+  const n=+$('#rosN').value;let s=circ(0,0,16,GOLD,'rgba(245,184,46,.15)',1.2);
+  for(let i=0;i<n;i++){const a=i*2*Math.PI/n;s+=circ(Math.cos(a)*32,Math.sin(a)*32,16,GOLD,'none',1);s+=circ(Math.cos(a)*68,Math.sin(a)*68,10,GREEN,'rgba(56,217,169,.12)',1);}
+  s+=circ(0,0,92,GOLD,'none',.8);$('#rosSvg').innerHTML=s;$('#rosNv').textContent=n;
+}
+function drawAll(){drawPhy();drawJulia();drawKoch();drawRos();}
+['#phyN','#phyA'].forEach(i=>$(i).addEventListener('input',drawPhy));
+['#jr','#ji'].forEach(i=>$(i).addEventListener('input',drawJulia));
+$('#kochN').addEventListener('input',drawKoch);$('#rosN').addEventListener('input',drawRos);
+$$('[data-a]').forEach(b=>b.addEventListener('click',()=>{$('#phyA').value=b.dataset.a;drawPhy();}));
+$$('[data-c]').forEach(b=>b.addEventListener('click',()=>{const[c,d]=b.dataset.c.split(',');$('#jr').value=c;$('#ji').value=d;drawJulia();}));
 
-    // search
-    $("#search").addEventListener("input", (e)=>{
-      state.query = e.target.value || "";
-      renderCards();
-    });
+/* ---------- Onglets origines ---------- */
+$$('#origTabs .chip').forEach(b=>b.addEventListener('click',()=>{
+  $$('#origTabs .chip').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.tabpanel').forEach(p=>p.classList.toggle('on',p.id==='t-'+b.dataset.t));
+}));
 
-    // chips
-    $$(".chip").forEach(btn=>{
-      btn.addEventListener("click", ()=>{
-        $$(".chip").forEach(b => b.setAttribute("aria-pressed","false"));
-        btn.setAttribute("aria-pressed","true");
-        state.filter = btn.dataset.filter;
-        renderCards();
-      });
-    });
+/* ---------- Archives ---------- */
+const arch=[
+ ['1678','Pamphlet du « Mowing-Devil » (Hertfordshire) : un champ d\'avoine « fauché par le Diable ».','histoire'],
+ ['1686','Robert Plot évoque des anneaux de champignons et des courants d\'air venus du ciel.','histoire'],
+ ['1880','Lettre de J. R. Capron : des cercles dans les blés attribués à des vents violents.','histoire'],
+ ['1966','« Nids de soucoupes » de Tully (Queensland, Australie).','histoire'],
+ ['1976–1978','Doug Bower et Dave Chorley commencent à fabriquer des cercles dans le Wiltshire.','controverse'],
+ ['1980','Terence Meaden formule la théorie du tourbillon.','science'],
+ ['1991','Aveu de Bower et Chorley ; canular des Wessex Skeptics qui trompe Meaden.','controverse'],
+ ['1994','Formation « toile d\'araignée » à Avebury.','formation'],
+ ['1996','Julia Set (7 juillet, Stonehenge) puis Triple Julia à Windmill Hill.','formation'],
+ ['1997','Flocon de Koch à Silbury Hill.','formation'],
+ ['1998','La BBC commande une formation près de Milk Hill pour tester les experts.','controverse'],
+ ['1999','Pictogramme en parallélogramme à Silbury Hill.','formation'],
+ ['2000','Premier procès pour une formation d\'origine humaine, d\'après la presse spécialisée.','controverse'],
+ ['2001','Galaxie de Milk Hill (409 cercles) et formations de Chilbolton (visage et « réponse d\'Arecibo »).','formation'],
+ ['2001','Eltjo Haselhoff publie son analyse des « boules de lumière ».','science'],
+ ['2005–2007','Critique de Grassi, Cocheo et Russo, puis réponse de Haselhoff dans le Journal of Scientific Exploration.','science'],
+ ['2006','Formations françaises à La Couarde (29 mai) et Amilly (2 juin), cette dernière inspirée du film Signs.','france'],
+ ['2009–2012','Formations près de Bourges (2009), dans la Nièvre et le Loiret (2012).','france'],
+ ['2019','Vague de formations en France : Menetou-Salon, Condé-sur-Vire, Saint-Jean-de-Bassel, Blaesheim (projet scolaire).','france']
+];
+function drawArch(f){
+  $('#arcTable tbody').innerHTML=arch.filter(r=>f==='all'||r[2]===f||(f==='france'&&r[2]==='france')).map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="tag t-info">${r[2]}</span></td></tr>`).join('');
+}
+$$('#arcFilter .chip').forEach(b=>b.addEventListener('click',()=>{$$('#arcFilter .chip').forEach(x=>x.classList.toggle('on',x===b));drawArch(b.dataset.f);}));
+drawArch('all');
 
-    // modal buttons
-    $("#mClose").addEventListener("click", ()=> closeModal(modal));
-    modal.addEventListener("click", (e)=>{
-      // close when clicking outside content
-      const rect = modal.getBoundingClientRect();
-      const inDialog = (rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right);
-      if(!inDialog) closeModal(modal);
-    });
+/* ---------- Galerie d'images ----------
+   Pour ajouter une image : copier le fichier dans photos/ (photographies) ou assets/ (illustrations), puis ajouter une entrée ci-dessous.
+   slot : intro | formations | geometrie | origines-autres
+   type : 'photo' ou 'ia' (illustration générée par IA)
+   source : auteur / site / licence (laisser vide si inconnu : une alerte s'affiche) */
+const gallery=[
+ {slot:'origines-autres',file:'assets/cc3-ovni-vortex.jpg',type:'ia',
+  titre:'L\'hypothèse extraterrestre, mise en images',
+  legende:'Représentation imaginaire d\'un engin au-dessus d\'une formation. Elle illustre l\'hypothèse d\'une origine extraterrestre, qu\'aucune preuve ne soutient à ce jour.',
+  source:'Image conceptuelle générée par intelligence artificielle',lien:''},
+ {slot:'origines-autres',file:'assets/cc4-base-souterraine.jpg',type:'ia',
+  titre:'Une « architecture » sous le champ ?',
+  legende:'Coupe imaginaire d\'une structure souterraine sous une formation. C\'est une illustration d\'idées parfois avancées dans la littérature « alternative », sans fondement observé.',
+  source:'Image conceptuelle générée par intelligence artificielle',lien:''},
+ {slot:'geometrie',wide:true,file:'assets/cc5-geometrie-codee.jpg',type:'ia',
+  titre:'Une géométrie qui serait codée ?',
+  legende:'Infographie conceptuelle : fleur de vie, spirale, suite de Fibonacci, cube de Métatron, fractale, puis message binaire. Elle résume l\'idée d\'un « langage géométrique » ; voir plus bas pourquoi la rigueur géométrique ne prouve pas l\'origine.',
+  source:'Infographie conceptuelle générée par intelligence artificielle',lien:''}
+];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$$('.gal').forEach(box=>{
+  box.innerHTML=gallery.filter(g=>g.slot===box.dataset.slot).map((g,i)=>{
+    const lab=g.type==='ia'?'Illustration IA':'Photographie';
+    const cred=g.source?`Source : ${g.lien?`<a href="${esc(g.lien)}" rel="noopener">${esc(g.source)}</a>`:esc(g.source)}`:'Source et crédit à renseigner';
+    return `<figure class="im ${g.type==='ia'?'ia':''} ${g.wide?'wide':''}">
+      <button type="button" data-src="${esc(g.file)}" data-cap="${esc(g.titre+' — '+g.legende)}"><img src="${esc(g.file)}" alt="${esc(g.titre)}" loading="lazy"><span class="badge">${lab}</span></button>
+      <figcaption><b>${esc(g.titre)}</b>${esc(g.legende)}<span class="credit ${g.source?'':'miss'}">${cred}</span></figcaption></figure>`}).join('');
+});
+/* ---------- Diaporama lent des photographies ----------
+   Pour ajouter une photo : copier le fichier dans photos/ puis ajouter une entrée dans `slides`.
+   Défilement lent : une photo toutes les 9 secondes (réglable via SLIDE_MS). */
+const SLIDE_MS=9000;
+const slides=[
+ {file:'photos/cc2-photo-aerienne.jpg',
+  titre:'Formation vue du ciel au lever du jour',
+  legende:'Rosace à bordure en frise grecque et étoile centrale, entourée de petits cercles. Les bords nets et la symétrie illustrent le niveau de précision atteint par les formations modernes.',
+  source:'',lien:''},
+ {file:'photos/cc6-rosace-petales.jpg',
+  titre:'Rosace de cercles entrelacés',
+  legende:'Des arcs de cercle qui se recoupent dessinent une rosace en pétales ; les zones de tiges couchées dans des sens différents créent des reflets clairs et foncés.',
+  source:'',lien:''},
+ {file:'photos/cc7-etoile-triangles.jpg',
+  titre:'Anneaux et triangles rayonnants',
+  legende:'Un disque central, entouré d\'un anneau, est cerné de triangles disposés en étoile. La régularité du dessin se lit très bien en vue aérienne.',
+  source:'Crop Circles From The Air (nom visible en filigrane sur l\'image ; autorisation de réutilisation à confirmer)',lien:''}
+];
+(function(){
+  const box=$('#slider');if(!box)return;
+  box.classList.toggle('single',slides.length<2);
+  box.innerHTML=`<div class="stage">${slides.map((s,i)=>`<figure class="im slide ${i===0?'on':''}" aria-hidden="${i!==0}"><button type="button" style="--bg:url('${esc(s.file)}')" data-src="${esc(s.file)}" data-cap="${esc(s.titre+' — '+s.legende)}"><img src="${esc(s.file)}" alt="${esc(s.titre)}" ${i?'loading="lazy"':''}><span class="badge">Photographie</span></button></figure>`).join('')}
+    <button class="nav prev" type="button" aria-label="Photo précédente">‹</button><button class="nav next" type="button" aria-label="Photo suivante">›</button></div>
+    <div class="dots">${slides.map((_,i)=>`<button class="dot ${i===0?'on':''}" type="button" aria-label="Photo ${i+1}"></button>`).join('')}</div>
+    <div class="scap"></div>`;
+  const figs=[...box.querySelectorAll('.slide')],dots=[...box.querySelectorAll('.dot')],cap=box.querySelector('.scap');
+  let idx=0,timer=null;
+  function caption(){const s=slides[idx];cap.innerHTML=`<b>${esc(s.titre)}</b>${esc(s.legende)}<span class="credit ${s.source?'':'miss'}">${s.source?`Source : ${s.lien?`<a href="${esc(s.lien)}" rel="noopener">${esc(s.source)}</a>`:esc(s.source)}`:'Source et crédit à renseigner'}</span>`}
+  function go(i){idx=(i+slides.length)%slides.length;figs.forEach((f,k)=>{f.classList.toggle('on',k===idx);f.setAttribute('aria-hidden',k!==idx)});dots.forEach((d,k)=>d.classList.toggle('on',k===idx));caption();}
+  function stop(){clearInterval(timer);timer=null}
+  function play(){stop();if(slides.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(()=>go(idx+1),SLIDE_MS)}
+  box.querySelector('.prev').addEventListener('click',()=>{go(idx-1);play()});
+  box.querySelector('.next').addEventListener('click',()=>{go(idx+1);play()});
+  dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
+  box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',play);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():play());
+  caption();play();
+})();
+const lb=$('#lb');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('figure.im button');
+  if(b){lb.querySelector('img').src=b.dataset.src;lb.querySelector('p').textContent=b.dataset.cap;lb.classList.add('on');return}
+  if(lb.classList.contains('on'))lb.classList.remove('on');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
-    // manifest
-    const manifest = $("#manifest");
-    $("#btnOpenManifest").addEventListener("click", ()=> manifest.showModal());
-    $("#manClose").addEventListener("click", ()=> closeModal(manifest));
-
-    // newsletter
-    const newsletter = $("#newsletter");
-    $("#btnNewsletter").addEventListener("click", ()=> newsletter.showModal());
-    $("#nlClose").addEventListener("click", ()=> closeModal(newsletter));
-    $("#nlLater").addEventListener("click", ()=> closeModal(newsletter));
-
-    $("#nlForm").addEventListener("submit", (e)=>{
-      e.preventDefault();
-      const email = new FormData(e.target).get("email");
-      $("#nlStatus").textContent = `✅ Inscription enregistrée (démo) : ${email}`;
-      e.target.reset();
-    });
-
-    // contact (démo)
-    $("#contactForm").addEventListener("submit", (e)=>{
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const name = fd.get("name");
-      $("#contactStatus").textContent = `✅ Merci ${name} — message enregistré (démo). Pour un envoi réel, connecte un backend / service email.`;
-      e.target.reset();
-    });
-
-    // random
-    $("#btnRandom").addEventListener("click", ()=>{
-      const pool = allCircles().filter(matches);
-      const source = pool.length ? pool : allCircles();
-      const pick = source[Math.floor(Math.random() * source.length)];
-      if(pick) openCircle(pick.id);
-      location.hash = "#bibliotheque";
-    });
-
-    // year
-    $("#year").textContent = new Date().getFullYear();
-
-    // initial render
-    renderCards();
-
-    // ----------------------------
-    // Add / Import / Export handlers (localStorage)
-    // ----------------------------
-    const addForm = $("#addForm");
-    const addStatus = $("#addStatus");
-    const exportBtn = $("#exportBtn");
-    const importFile = $("#importFile");
-
-    function makeId(){ return 'user-'+Date.now().toString(36); }
-
-    if(addForm){
-      addForm.addEventListener('submit', (e)=>{
-        e.preventDefault();
-        const fd = new FormData(addForm);
-        const title = fd.get('title') || 'Sans titre';
-        const place = fd.get('place') || '';
-        const date = fd.get('date') || '';
-        const year = fd.get('year') || (date ? new Date(date).getFullYear() : (new Date().getFullYear()));
-        const tags = (fd.get('tags') || '').split(',').map(s=>s.trim()).filter(Boolean);
-        const lat = fd.get('lat') || '';
-        const lng = fd.get('lng') || '';
-        const file = addForm.querySelector('input[type=file]').files[0];
-
-        function pushEntry(imageData){
-          const entry = {
-            id: makeId(), title, place, date, year: Number(year), image: imageData || '', tags, lat, lng
-          };
-          USER_CIRCLES.unshift(entry);
-          saveUserCircles();
-          renderCards();
-          addForm.reset();
-          if(addStatus) addStatus.textContent = '✅ Fiche ajoutée en local.';
-          setTimeout(()=> addStatus && (addStatus.textContent = ''), 3000);
-        }
-
-        if(file){
-          const reader = new FileReader();
-          reader.onload = ()=> pushEntry(reader.result);
-          reader.readAsDataURL(file);
-        } else {
-          pushEntry('');
-        }
-      });
-    }
-
-    if(exportBtn){
-      exportBtn.addEventListener('click', ()=>{
-        const data = JSON.stringify(USER_CIRCLES, null, 2);
-        const blob = new Blob([data], {type:'application/json'});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = 'crop_circles_user.json'; document.body.appendChild(a); a.click(); a.remove();
-        URL.revokeObjectURL(url);
-      });
-    }
-
-    if(importFile){
-      importFile.addEventListener('change', (e)=>{
-        const f = e.target.files[0];
-        if(!f) return;
-        const r = new FileReader();
-        r.onload = ()=>{
-          try{
-            const imported = JSON.parse(r.result);
-            if(Array.isArray(imported)){
-              imported.forEach(item => { item.id = item.id || makeId(); USER_CIRCLES.unshift(item); });
-              saveUserCircles();
-              renderCards();
-              if(addStatus) addStatus.textContent = '✅ Import réussi.';
-              setTimeout(()=> addStatus && (addStatus.textContent = ''), 3000);
-            }
-          }catch(err){ if(addStatus) addStatus.textContent = 'Erreur d\'import: fichier JSON invalide.'; }
-        };
-        r.readAsText(f);
-        e.target.value = null;
-      });
-    }
-  </script>
+route();
+</script>
 </body>
 </html>
