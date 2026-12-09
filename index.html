@@ -281,6 +281,10 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
     </div>
   </div>
 
+  <h3 style="margin-top:44px">Schémas illustratifs</h3>
+  <p>Six schémas pour visualiser les grandes familles de motifs : spirale, rosace, anneaux, glyphes, dualité et auto-similarité.</p>
+  <div class="gal" data-slot="geometrie-schemas"></div>
+
   <h2 style="margin-top:50px">Proportions et symbolique</h2>
   <div class="cols">
     <div class="card"><h3>Proportions</h3><p>On y retrouve le rapport d'or, le nombre π, les polygones réguliers et des rapports entiers simples. Ces constructions s'obtiennent à la règle et au compas, donc aussi avec des cordes, des piquets et des planches.</p></div>
@@ -597,20 +601,44 @@ $$('#arcFilter .chip').forEach(b=>b.addEventListener('click',()=>{$$('#arcFilter
 drawArch('all');
 
 /* ---------- Galerie d'images ----------
-   Pour ajouter une image : copier le fichier dans photos/ (photographies) ou assets/ (illustrations), puis ajouter une entrée ci-dessous.
-   slot : intro | formations | geometrie | origines-autres
-   type : 'photo' ou 'ia' (illustration générée par IA)
+   Pour ajouter une image : copier le fichier dans images/ (photos et illustrations) ou assets/images/ (schémas SVG), puis ajouter une entrée ci-dessous.
+   slot : formations | geometrie | geometrie-schemas | origines-autres
+   type : 'photo', 'ia' (illustration générée par IA) ou 'schema'
    source : auteur / site / licence (laisser vide si inconnu : une alerte s'affiche) */
 const gallery=[
- {slot:'origines-autres',file:'assets/cc3-ovni-vortex.jpg',type:'ia',
+ {slot:'geometrie-schemas',file:'assets/images/cc-spirale-phi.svg',type:'schema',
+  titre:'Spirale et anneaux concentriques',
+  legende:'Une spirale s\'enroule dans des anneaux concentriques : le schéma évoque le rapport d\'or (φ) souvent cité à propos des formations en spirale.',
+  source:'Schéma illustratif du site',lien:''},
+ {slot:'geometrie-schemas',file:'assets/images/cc-rosette-mandala.svg',type:'schema',
+  titre:'Rosace à pétales',
+  legende:'Des pétales répétés à intervalles réguliers autour d\'un centre : une symétrie radiale typique des rosaces et des mandalas.',
+  source:'Schéma illustratif du site',lien:''},
+ {slot:'geometrie-schemas',file:'assets/images/cc-partition-anneaux.svg',type:'schema',
+  titre:'Partition en anneaux',
+  legende:'Des anneaux concentriques découpés en secteurs réguliers, une construction faisable à la corde et au piquet.',
+  source:'Schéma illustratif du site',lien:''},
+ {slot:'geometrie-schemas',file:'assets/images/cc-glyphe-sequence.svg',type:'schema',
+  titre:'Séquence de glyphes',
+  legende:'Une série de blocs alignés rappelle l\'idée d\'une « écriture » de formes, au cœur des débats sur les formations « codées ».',
+  source:'Schéma illustratif du site',lien:''},
+ {slot:'geometrie-schemas',file:'assets/images/cc-dualite.svg',type:'schema',
+  titre:'Dualité',
+  legende:'Deux ellipses qui se recoupent forment un motif de dualité, fréquent dans l\'iconographie des formations.',
+  source:'Schéma illustratif du site',lien:''},
+ {slot:'geometrie-schemas',file:'assets/images/cc-fractal-living.svg',type:'schema',
+  titre:'Motif auto-similaire',
+  legende:'Un même tracé se répète à des échelles décroissantes, comme dans une fractale.',
+  source:'Schéma illustratif du site',lien:''},
+ {slot:'origines-autres',file:'images/cc3.png',type:'ia',
   titre:'L\'hypothèse extraterrestre, mise en images',
   legende:'Représentation imaginaire d\'un engin au-dessus d\'une formation. Elle illustre l\'hypothèse d\'une origine extraterrestre, qu\'aucune preuve ne soutient à ce jour.',
   source:'Image conceptuelle générée par intelligence artificielle',lien:''},
- {slot:'origines-autres',file:'assets/cc4-base-souterraine.jpg',type:'ia',
+ {slot:'origines-autres',file:'images/cc4.png',type:'ia',
   titre:'Une « architecture » sous le champ ?',
   legende:'Coupe imaginaire d\'une structure souterraine sous une formation. C\'est une illustration d\'idées parfois avancées dans la littérature « alternative », sans fondement observé.',
   source:'Image conceptuelle générée par intelligence artificielle',lien:''},
- {slot:'geometrie',wide:true,file:'assets/cc5-geometrie-codee.jpg',type:'ia',
+ {slot:'geometrie',wide:true,file:'images/cc5.png',type:'ia',
   titre:'Une géométrie qui serait codée ?',
   legende:'Infographie conceptuelle : fleur de vie, spirale, suite de Fibonacci, cube de Métatron, fractale, puis message binaire. Elle résume l\'idée d\'un « langage géométrique » ; voir plus bas pourquoi la rigueur géométrique ne prouve pas l\'origine.',
   source:'Infographie conceptuelle générée par intelligence artificielle',lien:''}
@@ -618,31 +646,33 @@ const gallery=[
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 $$('.gal').forEach(box=>{
   box.innerHTML=gallery.filter(g=>g.slot===box.dataset.slot).map((g,i)=>{
-    const lab=g.type==='ia'?'Illustration IA':'Photographie';
+    const lab=g.type==='ia'?'Illustration IA':g.type==='schema'?'Schéma':'Photographie';
     const cred=g.source?`Source : ${g.lien?`<a href="${esc(g.lien)}" rel="noopener">${esc(g.source)}</a>`:esc(g.source)}`:'Source et crédit à renseigner';
     return `<figure class="im ${g.type==='ia'?'ia':''} ${g.wide?'wide':''}">
       <button type="button" data-src="${esc(g.file)}" data-cap="${esc(g.titre+' — '+g.legende)}"><img src="${esc(g.file)}" alt="${esc(g.titre)}" loading="lazy"><span class="badge">${lab}</span></button>
       <figcaption><b>${esc(g.titre)}</b>${esc(g.legende)}<span class="credit ${g.source?'':'miss'}">${cred}</span></figcaption></figure>`}).join('');
 });
 /* ---------- Diaporama lent des photographies ----------
-   Pour ajouter une photo : copier le fichier dans photos/ puis ajouter une entrée dans `slides`.
+   Les photos du diaporama sont lues dans le dossier images/ (toutes les images du dossier sont détectées si le serveur affiche la liste du dossier ; sinon, la liste `slidesDefault` ci-dessous est utilisée).
+   Pour personnaliser légende et crédit d'une photo : ajouter ou modifier son entrée dans `slidesDefault`.
    Défilement lent : une photo toutes les 9 secondes (réglable via SLIDE_MS). */
 const SLIDE_MS=9000;
-const slides=[
- {file:'photos/cc2-photo-aerienne.jpg',
+const IMAGES_DIR='images/';
+const slidesDefault=[
+ {file:IMAGES_DIR+'cc1.jpg',
   titre:'Formation vue du ciel au lever du jour',
   legende:'Rosace à bordure en frise grecque et étoile centrale, entourée de petits cercles. Les bords nets et la symétrie illustrent le niveau de précision atteint par les formations modernes.',
   source:'',lien:''},
- {file:'photos/cc6-rosace-petales.jpg',
+ {file:IMAGES_DIR+'cc2.jpg',
   titre:'Rosace de cercles entrelacés',
   legende:'Des arcs de cercle qui se recoupent dessinent une rosace en pétales ; les zones de tiges couchées dans des sens différents créent des reflets clairs et foncés.',
   source:'',lien:''},
- {file:'photos/cc7-etoile-triangles.jpg',
+ {file:IMAGES_DIR+'cc3.jpg',
   titre:'Anneaux et triangles rayonnants',
   legende:'Un disque central, entouré d\'un anneau, est cerné de triangles disposés en étoile. La régularité du dessin se lit très bien en vue aérienne.',
   source:'Crop Circles From The Air (nom visible en filigrane sur l\'image ; autorisation de réutilisation à confirmer)',lien:''}
 ];
-(function(){
+function buildSlider(slides){
   const box=$('#slider');if(!box)return;
   box.classList.toggle('single',slides.length<2);
   box.innerHTML=`<div class="stage">${slides.map((s,i)=>`<figure class="im slide ${i===0?'on':''}" aria-hidden="${i!==0}"><button type="button" style="--bg:url('${esc(s.file)}')" data-src="${esc(s.file)}" data-cap="${esc(s.titre+' — '+s.legende)}"><img src="${esc(s.file)}" alt="${esc(s.titre)}" ${i?'loading="lazy"':''}><span class="badge">Photographie</span></button></figure>`).join('')}
@@ -661,6 +691,21 @@ const slides=[
   box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',play);
   document.addEventListener('visibilitychange',()=>document.hidden?stop():play());
   caption();play();
+}
+async function listImages(){
+  try{const r=await fetch(IMAGES_DIR,{cache:'no-store'});if(!r.ok)return[];
+    const t=await r.text(),re=/href=["']([^"'?#]+\.(?:jpe?g|png|webp|gif))["']/gi,out=[];let m;
+    while((m=re.exec(t))){let n=decodeURIComponent(m[1].split('/').pop());if(!out.includes(n))out.push(n)}
+    return out.sort()}catch(e){return[]}}
+function loadOk(f){return new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=f})}
+(async()=>{
+  const box=$('#slider');if(!box)return;
+  let list=[].map(n=>slidesDefault.find(s=>s.file===IMAGES_DIR+n)||{file:IMAGES_DIR+n,titre:'Formation de crop circle',legende:'Photographie d\'une formation. Légende à compléter.',source:'',lien:''});
+  if(!list.length)list=slidesDefault;
+  const ok=await Promise.all(list.map(s=>loadOk(s.file)));
+  list=list.filter((_,i)=>ok[i]);
+  if(!list.length){box.style.display='none';return}
+  buildSlider(list);
 })();
 const lb=$('#lb');
 document.addEventListener('click',e=>{
